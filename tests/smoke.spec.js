@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { projects } from './projects.js'
 
-const pages = ['/', ...projects.map((slug) => `/work/${slug}`), '/no-such-page']
+const pages = ['/', ...projects.map((slug) => `/work/${slug}`), '/work/vinyltab', '/no-such-page']
 
 /** Scrolls like a visitor would, so everything that reacts to scrolling gets to run. */
 async function scrollThrough(page) {
@@ -171,6 +171,35 @@ test('more projects open as slides that move with the arrows and by themselves',
   await expect(current).not.toHaveText('VinylTab: Music', { timeout: 9000 })
   await page.getByRole('button', { name: 'Show fewer projects' }).click()
   await expect(page.locator('#more-projects')).toHaveAttribute('inert', '')
+})
+
+test('a click on the VinylTab slide opens its page, a swipe does not', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Show more projects' }).click()
+  const slider = page.getByRole('region', { name: 'More projects', exact: true })
+  const current = slider.locator('li:not([inert])')
+  await current.scrollIntoViewIfNeeded()
+  await slider.getByRole('button', { name: 'Pause the slides' }).click()
+  await page.waitForTimeout(900)
+
+  const { x, y, width, height } = await current.boundingBox()
+  await page.mouse.move(x + width * 0.7, y + height / 2)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.3, y + height / 2, { steps: 5 })
+  await page.mouse.up()
+  await expect(current.locator('h3')).toHaveText('AkvaScan')
+  await expect(page).toHaveURL('/')
+
+  await slider.getByRole('button', { name: 'Previous project' }).click()
+  await expect(current.locator('h3')).toHaveText('VinylTab: Music')
+  await page.waitForTimeout(900)
+  await page.mouse.click(x + width / 2, y + height / 2)
+  await expect(page).toHaveURL('/work/vinyltab')
+  await expect(page).toHaveTitle('VinylTab: Music | KASA')
+  await expect(page.getByRole('heading', { name: 'For the buyer' })).toBeAttached()
+
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Show fewer projects' })).toBeAttached()
 })
 
 test('the header offers the CV as a PDF, on every page', async ({ page }) => {

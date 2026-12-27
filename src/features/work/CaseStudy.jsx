@@ -46,6 +46,18 @@ export function Points({ items }) {
   )
 }
 
+/** A wide screenshot with its caption, uncovered from one side. */
+export function Screenshot({ image, from = 'left', className }) {
+  return (
+    <figure className={className}>
+      <RevealImage from={from}>
+        <Picture image={image} sizes="(min-width: 48rem) 75vw, 100vw" />
+      </RevealImage>
+      <figcaption className="type-data mt-3 text-muted">{image.caption}</figcaption>
+    </figure>
+  )
+}
+
 // Wide screenshots alternate sides; a phone always gets a narrow column.
 const wideSpans = ['col-span-12 md:col-span-8', 'col-span-12 md:col-span-9 md:col-start-4']
 const phoneSpans = { alone: 'col-span-8 md:col-span-4 md:col-start-6', beside: 'col-span-8 md:col-span-3 md:col-start-10' }
@@ -62,15 +74,10 @@ export function Gallery({ project }) {
       {images.map((image, index) => {
         const phone = image === mobile
         const span = phone ? phoneSpans[first ? 'beside' : 'alone'] : wideSpans[image === first ? 0 : 1]
+        if (!phone) return <Screenshot key={image.file} image={image} from={wipes[index % wipes.length]} className={span} />
         return (
           <figure key={image.file} className={span}>
-            {phone ? (
-              <TurningDevice kind="phone" image={image} sizes="(min-width: 48rem) 33vw, 66vw" />
-            ) : (
-              <RevealImage from={wipes[index % wipes.length]}>
-                <Picture image={image} sizes="(min-width: 48rem) 75vw, 100vw" />
-              </RevealImage>
-            )}
+            <TurningDevice kind="phone" image={image} sizes="(min-width: 48rem) 33vw, 66vw" />
             <figcaption className="type-data mt-3 text-muted">{image.caption}</figcaption>
           </figure>
         )

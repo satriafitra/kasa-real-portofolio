@@ -1,11 +1,16 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
+import { Link } from 'react-router'
 import { Letter } from '@/components/brand/Letter'
 import { Picture } from '@/components/ui/Picture'
+import { cn } from '@/lib/cn'
 import { sceneProps } from '@/lib/scene'
 
-/** One 16:9 slide: the project's screenshot, or a letter in its colors until there is one. */
+/**
+ * One 16:9 slide: the project's screenshot, or a letter in its colors until there is one.
+ * With a `slug`, the whole slide is a link to the project's own page.
+ */
 export function ProjectSlide({ project }) {
-  const { name, summary, made, url, image, shape } = project
+  const { slug, name, summary, made, url, image, shape } = project
   const { style, ...tone } = sceneProps(project)
 
   return (
@@ -27,9 +32,22 @@ export function ProjectSlide({ project }) {
             {name}
           </h3>
           <p className="type-body mt-1 max-w-[44ch] font-medium max-sm:text-[0.9375rem] max-sm:leading-snug">{summary}</p>
-          <p className="type-data">{made}</p>
+          <p className={cn('type-data', image && 'max-sm:hidden')}>{made}</p>
         </div>
-        {url && (
+        {slug && (
+          <Link
+            to={`/work/${slug}`}
+            viewTransition
+            draggable={false}
+            className="group flex h-12 shrink-0 items-center gap-2 rounded-md bg-text px-3 font-semibold text-bg after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-6 focus-visible:after:outline-focus sm:px-5"
+          >
+            <span className="max-sm:sr-only">
+              View details<span className="sr-only"> of {name}</span>
+            </span>
+            <ArrowRightIcon size={22} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+        )}
+        {url && !slug && (
           <a
             href={url}
             target="_blank"

@@ -8,14 +8,18 @@ import { cn } from '@/lib/cn'
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { Carousel } from './Carousel'
 
+// Coming back from a slide's page finds the slides still open.
+let wasOpen = false
+
 /** Between the projects and About: the tops of more slides peek out until they are opened. */
 export function MoreWork() {
   const stage = useRef(null)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(wasOpen)
   const { contextSafe } = useGSAP()
 
   const toggle = () => {
     const height = stage.current.offsetHeight
+    wasOpen = !open
     flushSync(() => setOpen(!open))
     contextSafe(() =>
       gsap.from(stage.current, {

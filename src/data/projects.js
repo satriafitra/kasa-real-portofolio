@@ -1,4 +1,5 @@
 import { projectImage } from '@/lib/images'
+import { vinyltab } from './vinyltab'
 
 const DESKTOP = [2560, 1440]
 const MOBILE = [1170, 2532]
@@ -132,22 +133,14 @@ export const projects = [
  *
  * TODO(kasa): add a 16:9 screenshot to each one with
  * image: projectImage('<id>/cover.png', { alt, size: [1920, 1080] }). Until then a slide
- * shows a letter in its own colors. Set `url` where the project can be opened.
+ * shows a letter in its own colors. Set `url` where the project can be opened. To give a
+ * slide a page of its own, fill it in like vinyltab.js; the slide then links to that page.
  *
  * made: how it was made, shown under the summary.
  * surface, ink, tone: the colors of the slide. shape: the letter in its background.
  */
 export const moreWork = [
-  {
-    id: 'vinyltab',
-    name: 'VinylTab: Music',
-    summary: 'A point of sale for shops that sell music gear.',
-    made: 'Web app in React',
-    surface: '#FF5722',
-    ink: '#212121',
-    tone: 'light',
-    shape: 'K',
-  },
+  vinyltab,
   {
     id: 'akvascan',
     name: 'AkvaScan',
@@ -200,7 +193,8 @@ export const moreWork = [
   },
 ]
 
-export const findProject = (slug) => projects.find((project) => project.slug === slug)
+/** Every project with a page of its own. */
+export const findProject = (slug) => [...projects, ...moreWork].find((project) => slug && project.slug === slug)
 
 export const nextProject = (slug) => {
   const index = projects.findIndex((project) => project.slug === slug)

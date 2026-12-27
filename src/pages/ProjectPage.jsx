@@ -1,10 +1,12 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
+import { Fragment } from 'react'
 import { Link, useParams } from 'react-router'
 import { Letter } from '@/components/brand/Letter'
 import { RevealHeading } from '@/components/motion/RevealHeading'
 import { Picture } from '@/components/ui/Picture'
+import { TextLink } from '@/components/ui/TextLink'
 import { findProject, nextProject } from '@/data/projects'
-import { Chapter, Facts, Gallery, Points } from '@/features/work/CaseStudy'
+import { Chapter, Facts, Gallery, Points, Screenshot } from '@/features/work/CaseStudy'
 import { LiveLink } from '@/features/work/ProjectLinks'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { sceneProps } from '@/lib/scene'
@@ -43,12 +45,17 @@ function Project({ project }) {
 
         <Picture image={project.images.desktop} priority />
 
+        {project.overview && (
+          <Chapter title="About the app">
+            <p className="type-body">{project.overview}</p>
+          </Chapter>
+        )}
         {project.problem && (
           <Chapter title="The problem">
             <p className="type-body">{project.problem}</p>
           </Chapter>
         )}
-        <Chapter title="What it does">
+        <Chapter title={project.highlightsTitle ?? 'What it does'}>
           <Points items={project.highlights} />
         </Chapter>
         {project.decisions.length > 0 && (
@@ -57,7 +64,24 @@ function Project({ project }) {
           </Chapter>
         )}
         <Gallery project={project} />
-        {project.note && <p className="type-data wrap max-w-[70ch] text-muted">{project.note}</p>}
+        {project.chapters?.map(({ title, points, image }) => (
+          <Fragment key={title}>
+            <Chapter title={title}>
+              <Points items={points} />
+            </Chapter>
+            {image?.src && <Screenshot image={image} className="wrap pb-12 lg:pb-20" />}
+          </Fragment>
+        ))}
+        {project.note && (
+          <div className="wrap">
+            <p className="type-data max-w-[70ch] text-muted">{project.note}</p>
+            {project.credit && (
+              <TextLink href={project.credit.url} className="type-data mt-2">
+                {project.credit.label}
+              </TextLink>
+            )}
+          </div>
+        )}
       </article>
 
       {next.slug !== project.slug && (

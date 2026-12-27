@@ -31,6 +31,7 @@ function Arrow({ icon: Icon, label, className, ...props }) {
 export function Carousel({ projects, running }) {
   const root = useRef(null)
   const swipeFrom = useRef(null)
+  const swiped = useRef(false)
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -47,7 +48,8 @@ export function Carousel({ projects, running }) {
   const onPointerUp = (event) => {
     const distance = event.clientX - (swipeFrom.current ?? event.clientX)
     swipeFrom.current = null
-    if (Math.abs(distance) > SWIPE) move(distance < 0 ? 1 : -1)
+    swiped.current = Math.abs(distance) > SWIPE
+    if (swiped.current) move(distance < 0 ? 1 : -1)
   }
 
   return (
@@ -65,6 +67,11 @@ export function Carousel({ projects, running }) {
           swipeFrom.current = event.clientX
         }}
         onPointerUp={onPointerUp}
+        // The end of a swipe is not a click on the slide's link.
+        onClickCapture={(event) => {
+          if (swiped.current) event.preventDefault()
+          swiped.current = false
+        }}
         onPointerCancel={() => {
           swipeFrom.current = null
         }}
