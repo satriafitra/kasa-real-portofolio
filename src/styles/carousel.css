@@ -6,6 +6,18 @@
     opacity 400ms;
 }
 
+/* Black rises over a screenshot: dark enough behind the text for any picture, clear above it.
+   On narrow slides the text takes up more of the height. */
+.slide-shade {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.78) 32%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.16) 72%, transparent 88%);
+}
+
+@media (width < 48rem) {
+  .slide-shade {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.8) 45%, rgb(0 0 0 / 0.6) 64%, rgb(0 0 0 / 0.16) 84%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .carousel-clock {
     transform-origin: 0 50%;

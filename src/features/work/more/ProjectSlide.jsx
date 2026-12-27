@@ -22,13 +22,14 @@ export function ProjectSlide({ project }) {
       {image ? (
         <div className="absolute inset-0 -z-10">
           <Picture fill image={image} sizes="(min-width: 64rem) 56vw, 84vw" />
+          <div className="slide-shade absolute inset-0" />
         </div>
       ) : (
         <Letter name={shape} className="-top-[12%] -right-[8%] -z-10 w-[72%]" />
       )}
-      <div className="flex items-end justify-between gap-6 px-[4.5%] py-[4%] data-image:bg-bg" data-image={image ? '' : undefined}>
+      <div className="flex items-end justify-between gap-6 px-[4.5%] py-[4%] data-image:text-[#fff]" data-image={image ? '' : undefined}>
         <div>
-          <h3 className="text-[clamp(1.375rem,3.2vw,3rem)] leading-tight font-bold tracking-[-0.015em] [font-stretch:112%]">
+          <h3 className="text-[clamp(1.375rem,3.2vw,3rem)] leading-tight max-sm:text-[min(1.375rem,5.6vw)] font-bold tracking-[-0.015em] [font-stretch:112%]">
             {name}
           </h3>
           <p className="type-body mt-1 max-w-[44ch] font-medium max-sm:text-[0.9375rem] max-sm:leading-snug">{summary}</p>

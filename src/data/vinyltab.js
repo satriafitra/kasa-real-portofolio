@@ -9,8 +9,8 @@ export const vinyltab = {
   name: 'VinylTab: Music',
   summary: 'A cashier app and online shop for music gear stores.',
   made: 'Web app in React',
-  image: projectImage('vinyltab/desktop.png', {
-    alt: 'The VinylTab landing page: four guitars hang on a green wall with their prices, beside a sample receipt',
+  image: projectImage('vinyltab/cover.png', {
+    alt: 'Four guitars with price tags hang on a green wall beside a receipt, from the VinylTab landing page',
     size: DESKTOP,
   }),
   role: 'Frontend developer', // TODO(kasa): say if you did more, such as the interface design.
