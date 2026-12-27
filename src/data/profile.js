@@ -14,6 +14,7 @@ export const profile = {
   ],
   portrait: projectImage('profile/portrait.png', { alt: 'Satria Fitra', size: [513, 716] }),
   location: 'Cianjur, West Java, Indonesia',
+  timeZone: { id: 'Asia/Jakarta', label: 'UTC+7' },
   email: 'herduthaza@gmail.com',
   cv: __HAS_CV__ ? '/cv-satria-fitra.pdf' : null, // TODO(kasa): add public/cv-satria-fitra.pdf
   social: [

@@ -80,8 +80,8 @@ export function Play() {
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 pl-1">
-        <Button onClick={() => setPlaying(!playing)} className="min-w-40">
+      <div className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-3 pl-1 sm:flex sm:flex-wrap sm:gap-y-4">
+        <Button onClick={() => setPlaying(!playing)} className="min-w-40 max-sm:col-span-2 max-sm:mr-1">
           {playing ? <StopIcon size={20} aria-hidden="true" /> : <PlayIcon size={20} aria-hidden="true" />}
           {playing ? 'Stop' : 'Play the beat'}
         </Button>
@@ -93,7 +93,7 @@ export function Play() {
           <EraserIcon size={20} aria-hidden="true" />
           Clear
         </button>
-        <label className="flex min-h-11 items-center gap-3">
+        <label className="flex min-h-11 items-center gap-3 max-sm:col-span-2">
           <span className="font-semibold">Tempo</span>
           <input
             type="range"
@@ -102,7 +102,7 @@ export function Play() {
             value={tempo}
             onChange={(event) => setTempo(Number(event.target.value))}
             aria-valuetext={`${tempo} beats per minute`}
-            className="h-11 w-36 cursor-pointer accent-accent"
+            className="h-11 w-36 cursor-pointer max-sm:min-w-0 max-sm:flex-1 accent-accent"
           />
           <span aria-hidden="true" className="type-data w-16 text-muted tabular-nums">
             {tempo} BPM

@@ -55,6 +55,11 @@
   }
 }
 
+/* A picture of the cat, for places without a pause button. */
+.cat-still * {
+  animation: none !important;
+}
+
 [data-motion='paused'] .cat * {
   animation-play-state: paused !important;
 }

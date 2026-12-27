@@ -22,7 +22,7 @@ npm run dev
 
 AVIF and WebP versions are made automatically before `dev` and `build`. If you add a screenshot while the dev server is running, run `npm run images`. Only `desktop.png` is required: without it a placeholder shows the file name, while other missing screenshots and fields left as `null` or `[]` are hidden.
 
-The tools in "What I build with" are in `src/data/stack.js`; their versions come from `package.json`.
+The tools in "What this site runs on" are in `src/data/stack.js`; their versions come from `package.json`. The languages and frameworks in About are in `src/data/skills.js`; to add one, save its logo as `src/assets/logos/<id>.svg` and add a line. The logos come from [Devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0); each belongs to its owner.
 
 Personal details are in `src/data/profile.js`. The hero photo is `src/assets/profile/portrait.png`, a cutout with a transparent background; replace the file to change it, and update its `size` in the profile. To add a CV, save it as `public/cv-satria-fitra.pdf`. Search for `TODO(kasa)` to see what is still missing.
 

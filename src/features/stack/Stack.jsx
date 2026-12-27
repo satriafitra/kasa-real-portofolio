@@ -1,7 +1,23 @@
+import { MouseScrollIcon, WaveformIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { RevealHeading } from '@/components/motion/RevealHeading'
 import { stack } from '@/data/stack'
 import { cn } from '@/lib/cn'
+
+// Lenis and the browser's own Web Audio have no logo to show.
+const icons = { Lenis: MouseScrollIcon, 'Web Audio': WaveformIcon }
+
+function Mark({ tool, active }) {
+  const Icon = icons[tool.name]
+  if (Icon) return <Icon aria-hidden="true" className="size-[1em] shrink-0" />
+  return (
+    <img
+      src={tool.logo}
+      alt=""
+      className={cn('size-[1em] shrink-0 object-contain transition-[filter] duration-200', active && 'brightness-0')}
+    />
+  )
+}
 
 /** The tools behind this site. Picking a name shows what it does here. */
 export function Stack() {
@@ -16,9 +32,9 @@ export function Stack() {
     >
       <div className="col-span-12 lg:col-span-8">
         <RevealHeading id="stack-title" className="type-display">
-          What I build with, <span className="type-voice">and where to see it.</span>
+          What this site runs on, <span className="type-voice">and where to see it.</span>
         </RevealHeading>
-        <ul className="mt-10 flex flex-wrap gap-x-3 gap-y-2 pl-1">
+        <ul className="mt-10 grid grid-cols-2 gap-x-2 gap-y-2 pl-1 sm:flex sm:flex-wrap sm:gap-x-3">
           {stack.map((tool) => {
             const active = tool === selected
             return (
@@ -29,7 +45,7 @@ export function Stack() {
                   onClick={() => setSelected(tool)}
                   onPointerEnter={(event) => event.pointerType === 'mouse' && setSelected(tool)}
                   className={cn(
-                    'relative isolate min-h-12 px-4 py-1 text-[clamp(1.375rem,2.9vw,2.625rem)] leading-tight font-bold tracking-[-0.015em] [font-stretch:108%] transition-colors duration-200',
+                    'relative isolate inline-flex min-h-12 items-center gap-[0.4em] px-3 py-1 text-left text-[clamp(1.125rem,2.6vw,2.375rem)] sm:px-4 leading-tight font-bold tracking-[-0.015em] [font-stretch:108%] transition-colors duration-200',
                     active ? 'text-on-accent' : 'text-text',
                   )}
                 >
@@ -40,6 +56,7 @@ export function Stack() {
                       !active && 'scale-x-0',
                     )}
                   />
+                  <Mark tool={tool} active={active} />
                   {tool.name}
                 </button>
               </li>

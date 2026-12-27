@@ -32,7 +32,7 @@ export function MoreWork() {
   if (!moreWork.length) return null
 
   return (
-    <section aria-labelledby="more-title" className="overflow-clip pt-20 lg:pt-28">
+    <section id="more" aria-labelledby="more-title" className="overflow-clip pt-20 lg:pt-28">
       <div className="wrap grid-12 items-end gap-y-4">
         <RevealHeading id="more-title" className="type-display col-span-12 lg:col-span-7">
           Two down, <span className="type-voice">more to flip through.</span>

@@ -17,6 +17,8 @@ Dials: ENERGY 3 / RHYTHM 3 / MOTION 3.
 | Pixel cat on the A | It fills the space above the photo and rewards a second look. It climbs once, sleeps, and only moves again when someone wakes it. It moves in whole pixels, frame by frame, so it reads as a game character and not as an icon. A click wakes it, another click makes it hiss and scratch, and it can be picked up by the scruff. Sound only follows a click or a drag. |
 | More projects | Six 16:9 slides, closed at first so Kasatune and QRSAR stay the lead. The slider moves by itself, stops on hover, focus, or pause, and always has arrows. |
 | Beat maker | A reason to stay, and it belongs here: the four letters are the instruments, and Kasatune is a music project. Silent until someone presses a button. |
-| Tools shown with where they are used | A row of logos proves nothing. Each name points at something the visitor can see on this site. |
+| Logos in About, without boxes | The languages and frameworks Satria works with, by name and kind. No skill bars or percentages, which nobody can check. |
+| Tools shown with where they are used | Each name points at something the visitor can see on this site. |
+| The cat asleep on the footer letters | The page ends where the story began. It is a still picture, so it needs no pause button. |
 
 Limits: one orange focal point per screen, no blur or glass, no card grids, no invented numbers or quotes. Looping motion has a pause button and is off with `prefers-reduced-motion`.

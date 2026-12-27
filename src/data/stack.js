@@ -1,4 +1,5 @@
 import { dependencies, devDependencies } from '../../package.json'
+import { logo } from './skills'
 
 const version = (name) => (dependencies[name] ?? devDependencies[name])?.replace(/^\D+/, '')
 
@@ -6,30 +7,35 @@ const version = (name) => (dependencies[name] ?? devDependencies[name])?.replace
 export const stack = [
   {
     name: 'React',
+    logo: logo('react'),
     kind: 'Interface framework',
     version: version('react'),
     use: 'Every section you scroll past is a React component, from the hero to the beat maker further down.',
   },
   {
     name: 'Tailwind CSS',
+    logo: logo('tailwind'),
     kind: 'Styling framework',
     version: version('tailwindcss'),
     use: 'Sets the spacing, type, and color. Dark mode, light mode, and each project’s own palette change one small set of color values.',
   },
   {
     name: 'GSAP',
+    logo: logo('gsap'),
     kind: 'Animation library',
     version: version('gsap'),
     use: 'Runs the monitor zoom, the headings that rise line by line, and the KASA letters that stretch.',
   },
   {
     name: 'React Router',
+    logo: logo('react-router'),
     kind: 'Page routing',
     version: version('react-router'),
     use: 'Opens the case studies without reloading the site, and puts you back where you were when you return.',
   },
   {
     name: 'Vite',
+    logo: logo('vite'),
     kind: 'Build tool',
     version: version('vite'),
     use: 'Bundles the site for release. The case study code is split off, so it only loads when you open one.',
@@ -48,6 +54,7 @@ export const stack = [
   },
   {
     name: 'Playwright',
+    logo: logo('playwright'),
     kind: 'Automated tests',
     version: version('@playwright/test'),
     use: 'Opens every page on a phone and a desktop size, in dark and light, and checks that nothing broke.',

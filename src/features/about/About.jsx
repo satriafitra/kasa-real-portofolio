@@ -2,6 +2,7 @@ import { Letter } from '@/components/brand/Letter'
 import { RevealHeading } from '@/components/motion/RevealHeading'
 import { TextLink } from '@/components/ui/TextLink'
 import { about, profile } from '@/data/profile'
+import { Skills } from './Skills'
 
 export function About() {
   return (
@@ -44,6 +45,8 @@ export function About() {
           </dl>
         </div>
       </div>
+
+      <Skills />
     </section>
   )
 }

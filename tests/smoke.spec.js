@@ -196,3 +196,15 @@ test.describe('with reduced motion', () => {
     expect(state).toEqual({ pinned: false, moving: 0, hidden: 0 })
   })
 })
+
+test('the footer leads to the projects, the sections, and back to the top', async ({ page }) => {
+  await page.goto('/')
+  const footer = page.locator('footer')
+  await footer.getByRole('link', { name: 'KASA beat maker' }).click()
+  await expect(page.locator('#play')).toBeInViewport()
+  await footer.getByRole('link', { name: 'Kasatune' }).click()
+  await expect(page).toHaveURL(/\/work\/kasatune$/)
+  await footer.scrollIntoViewIfNeeded()
+  await footer.getByRole('link', { name: 'Back to top' }).click()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(100)
+})

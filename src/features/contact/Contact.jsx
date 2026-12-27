@@ -8,7 +8,7 @@ import { contactScene, sceneProps } from '@/lib/scene'
 
 export function Contact() {
   const email = useRef(null)
-  const time = useLocalTime('Asia/Jakarta')
+  const time = useLocalTime(profile.timeZone.id)
 
   return (
     <section
