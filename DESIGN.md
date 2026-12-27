@@ -1,0 +1,18 @@
+# Design direction
+
+Reading this as: a personal portfolio for recruiters, clients, and developers, in a poster-like language built from the KASA letters.
+
+Dials: ENERGY 3 / RHYTHM 3 / MOTION 3.
+
+| Decision | Reason |
+|---|---|
+| Giant cropped K, A, and S shapes behind the content | The abstract background is the wordmark itself, so it can't belong to anyone else. It is the one repeated motif. |
+| Moving orange gradient, only inside those shapes, the contact section, and button hovers | Orange is the brand color. Movement marks the place to look first; body text never sits on it in a color below 4.5:1. |
+| Warm dark and peach neutrals | Pure grays made the orange look pasted on. |
+| Archivo, wide for names and normal for reading | The change in letter width is KASA's voice, and the wordmark animates between the two. |
+| Playfair Display Italic for the personal lines | It is the handwriting next to the poster type. Used for what Satria says, never for labels or data. |
+| Slanted buttons | Same slope as the legs of the A. |
+| Portrait on the right, cropped by the screen edge | The photo is a selfie, so the arm leaves through the edge of the page instead of ending in the air. |
+| Monitor zoom | The main moment. Everything around it moves less. |
+
+Limits: one orange focal point per screen, no blur or glass, no card grids, no invented numbers or quotes. Looping motion has a pause button and is off with `prefers-reduced-motion`.

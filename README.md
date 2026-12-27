@@ -13,6 +13,8 @@ npm run dev
 
 `npm run build` writes the production site to `dist/`, `npm run preview` serves it, and `npm run lint` checks the code.
 
+`npm test` builds the site and runs the Playwright smoke tests on a phone and a desktop size, in both themes. The first time, run `npx playwright install chromium`.
+
 ## Add a project
 
 1. Put the screenshots in `src/assets/projects/<slug>/`: `desktop.png` (at least 2560×1440), `mobile.png` (at least 1170×2532), and any `detail-*.png`.
@@ -20,7 +22,11 @@ npm run dev
 
 AVIF and WebP versions are made automatically before `dev` and `build`. If you add a screenshot while the dev server is running, run `npm run images`. A missing screenshot shows up as a placeholder with its file name, and fields left as `null` or `[]` are hidden.
 
-Personal details are in `src/data/profile.js`. To add a CV, save it as `public/cv-satria-fitra.pdf`. Search for `TODO(kasa)` to see what is still missing.
+Personal details are in `src/data/profile.js`. The hero photo is `src/assets/profile/portrait.png`, a cutout with a transparent background; replace the file to change it, and update its `size` in the profile. To add a CV, save it as `public/cv-satria-fitra.pdf`. Search for `TODO(kasa)` to see what is still missing.
+
+## Design
+
+[DESIGN.md](DESIGN.md) records why the site looks the way it does. Colors are in `src/styles/tokens.css`, looping and hover motion in `src/styles/motion.css`.
 
 ## Deploy
 

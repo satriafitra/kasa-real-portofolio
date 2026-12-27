@@ -1,10 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #212121;
-  --surface: #2b2b2b;
-  --text: #f4f4f4;
-  --text-muted: #bdbdbd;
-  --line: #3d3d3d;
+  --bg: #1b1614;
+  --surface: #2a221e;
+  --shape: #251d1a;
+  --text: #fff4ea;
+  --text-muted: #d0c2b7;
+  --line: #463a33;
   --accent: #ff5722;
   --accent-text: #ff9800;
   --on-accent: #212121;
@@ -17,12 +18,13 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f4f4;
+  --bg: #fff1e4;
   --surface: #ffffff;
+  --shape: #ffe3cb;
   --text: #212121;
-  --text-muted: #5c5c5c;
-  --line: #bdbdbd;
-  --accent-text: #c43a0b;
+  --text-muted: #5b4f48;
+  --line: #dfc4ae;
+  --accent-text: #b43307;
   --focus: #212121;
 }
 
@@ -31,6 +33,7 @@
 [data-tone] {
   --bg: var(--scene-surface);
   --surface: color-mix(in oklab, var(--scene-ink) 8%, var(--scene-surface));
+  --shape: color-mix(in oklab, var(--scene-ink) 5%, var(--scene-surface));
   --text: var(--scene-ink);
   --text-muted: color-mix(in oklab, var(--scene-ink) 74%, var(--scene-surface));
   --line: color-mix(in oklab, var(--scene-ink) 22%, var(--scene-surface));
@@ -46,7 +49,7 @@
 
 [data-tone='light'] {
   color-scheme: light;
-  --accent-text: #c43a0b;
+  --accent-text: #b43307;
   --focus: var(--scene-ink);
 }
 
@@ -55,8 +58,8 @@
   --text-muted: var(--scene-ink);
   --line: color-mix(in oklab, var(--scene-ink) 45%, var(--scene-surface));
   --accent: #212121;
-  --on-accent: #f4f4f4;
-  --accent-soft: #3d3d3d;
+  --on-accent: #fff4ea;
+  --accent-soft: #fff4ea;
   --accent-text: #212121;
   --focus: #212121;
 }

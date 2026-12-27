@@ -1,5 +1,6 @@
 import { projects } from '@/data/projects'
 import { About } from '@/features/about/About'
+import { ServiceStrip } from '@/features/about/ServiceStrip'
 import { Contact } from '@/features/contact/Contact'
 import { Hero } from '@/features/hero/Hero'
 import { MoreWork } from '@/features/work/MoreWork'
@@ -21,6 +22,7 @@ export function HomePage() {
         ))}
         <MoreWork />
       </div>
+      <ServiceStrip />
       <About />
       <Contact />
     </>

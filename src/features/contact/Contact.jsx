@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { RevealHeading } from '@/components/motion/RevealHeading'
 import { CopyButton } from '@/components/ui/CopyButton'
 import { SocialLinks } from '@/components/ui/SocialLinks'
 import { profile } from '@/data/profile'
@@ -14,24 +15,47 @@ export function Contact() {
       data-scene="contact"
       aria-labelledby="contact-title"
       {...sceneProps(contactScene)}
-      className="wrap py-24 lg:py-36"
+      className="wrap relative isolate overflow-clip py-20 lg:py-28"
     >
-      <h2 id="contact-title" className="type-heading max-w-[28ch]">
-        Have a project or an open role in mind? Write to me.
-      </h2>
-      <a
-        ref={email}
-        href={`mailto:${profile.email}`}
-        className="mt-6 block w-fit max-w-full py-2 text-[calc((100vw-2*var(--gutter))/8.8)] leading-none font-bold tracking-[-0.03em] [font-stretch:75%] [overflow-wrap:anywhere] underline decoration-transparent decoration-[0.06em] underline-offset-[0.14em] transition-colors duration-200 hover:decoration-current"
-      >
-        {profile.email}
-      </a>
-      <div className="mt-10">
-        <CopyButton text={profile.email} label="Copy email" targetRef={email} />
-      </div>
-      <div className="mt-20 flex flex-wrap items-center justify-between gap-x-12 gap-y-4 border-t border-line pt-6 lg:mt-32">
-        <p>I’m in {profile.location} (UTC+7).</p>
-        <SocialLinks />
+      <div aria-hidden="true" className="flow -z-10" />
+
+      <div className="grid-12 gap-y-12">
+        <div className="col-span-12 lg:col-span-7">
+          <RevealHeading id="contact-title" className="type-display">
+            Have a project or an open role? <span className="type-voice">Write to me.</span>
+          </RevealHeading>
+          <p className="type-body mt-5 max-w-[44ch]">
+            Tell me what you’re making and what you need: a design, a build, or both.
+          </p>
+        </div>
+
+        <dl className="col-span-12 space-y-7 lg:col-span-4 lg:col-start-9">
+          <div>
+            <dt className="type-data">Email</dt>
+            <dd>
+              <a
+                ref={email}
+                href={`mailto:${profile.email}`}
+                className="group inline-flex min-h-11 items-center text-[clamp(1.25rem,2vw,1.625rem)] font-semibold [overflow-wrap:anywhere]"
+              >
+                <span className="link-line">{profile.email}</span>
+              </a>
+              <div className="mt-3 pl-1">
+                <CopyButton text={profile.email} label="Copy email" targetRef={email} />
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt className="type-data">Elsewhere</dt>
+            <dd>
+              <SocialLinks />
+            </dd>
+          </div>
+          <div>
+            <dt className="type-data">Based in</dt>
+            <dd className="font-semibold">{profile.location} (UTC+7)</dd>
+          </div>
+        </dl>
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
+import { Letter } from '@/components/brand/Letter'
 import { Picture } from '@/components/ui/Picture'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
 import { sceneProps } from '@/lib/scene'
 import '@/styles/monitor-zoom.css'
 
@@ -32,7 +33,7 @@ export function MonitorZoom({ project, priority, children }) {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
         const resting = () => restingPosition(root.current)
         const radius = () => Math.max(innerWidth, innerHeight) * 0.012
 
@@ -48,6 +49,7 @@ export function MonitorZoom({ project, priority, children }) {
             },
           })
           .to('.mz-caption', { opacity: 0, y: -48, duration: 0.3 }, 0)
+          .to('.mz-letter', { xPercent: -14, scale: 1.25, duration: 1 }, 0)
           .fromTo(
             '.mz-rig',
             { scale: () => resting().scale, y: () => resting().y },
@@ -80,6 +82,7 @@ export function MonitorZoom({ project, priority, children }) {
   return (
     <div ref={root} className="mz" data-zoom={project.slug}>
       <div className="mz-stage">
+        <Letter name={project.shape} className="mz-letter" />
         <div className="mz-caption wrap">{children}</div>
         <div className="mz-rig">
           <div className="mz-bezel" aria-hidden="true" />

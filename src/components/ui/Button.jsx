@@ -1,28 +1,34 @@
 import { Link } from 'react-router'
 import { cn } from '@/lib/cn'
 
-const styles = {
-  base: 'inline-flex min-h-12 items-center justify-center gap-2 px-6 font-semibold [font-stretch:108%] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50',
-  primary: 'bg-accent text-on-accent hover:bg-accent-soft active:bg-text active:text-bg',
-  outline: 'border border-text text-text hover:bg-text hover:text-bg active:bg-muted active:text-bg',
-}
+const classes =
+  'relative isolate inline-flex min-h-12 items-center justify-center gap-2 px-7 font-semibold text-on-accent [font-stretch:106%] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-55 [&>svg]:transition-transform [&>svg]:duration-250 hover:not-disabled:text-[#212121] focus-visible:text-[#212121] hover:[&>svg]:translate-x-0.5'
 
 /** Renders a router link (`to`), a plain link (`href`), or a button. */
-export function Button({ variant = 'primary', className, children, ...props }) {
-  const classes = cn(styles.base, styles[variant], className)
-  if (props.to) return (
-      <Link className={classes} {...props}>
-        {children}
+export function Button({ className, children, ...props }) {
+  const content = (
+    <>
+      <span aria-hidden="true" className="btn-fill" />
+      {children}
+    </>
+  )
+  if (props.to) {
+    return (
+      <Link className={cn(classes, className)} viewTransition={!props.to.includes('#')} {...props}>
+        {content}
       </Link>
     )
-  if (props.href) return (
-      <a className={classes} {...props}>
-        {children}
+  }
+  if (props.href) {
+    return (
+      <a className={cn(classes, className)} {...props}>
+        {content}
       </a>
     )
+  }
   return (
-    <button type="button" className={classes} {...props}>
-      {children}
+    <button type="button" className={cn(classes, className)} {...props}>
+      {content}
     </button>
   )
 }

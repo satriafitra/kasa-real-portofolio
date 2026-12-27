@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router'
+import { LetterShapes } from '@/components/brand/Letter'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -33,6 +34,7 @@ export function Layout() {
   return (
     <>
       <SkipLink />
+      <LetterShapes />
       <Header />
       <main ref={main} id="main" tabIndex={-1}>
         <Outlet />

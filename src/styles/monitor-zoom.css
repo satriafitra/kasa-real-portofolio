@@ -43,6 +43,19 @@
   clip-path: inset(0 round var(--mz-radius));
 }
 
+.mz-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.mz-letter {
+  z-index: -1;
+  top: 4%;
+  right: -14%;
+  width: 78%;
+}
+
 /* Fades the bottom of the screenshot into the project's surface as the screen scrolls
    away, so the page continues below it without a visible edge. */
 .mz-blend {
@@ -53,6 +66,12 @@
 }
 
 @media (orientation: portrait) {
+  .mz-letter {
+    top: 18%;
+    right: -60%;
+    width: 170%;
+  }
+
   .mz-rig {
     width: min(62vw, 24rem);
     aspect-ratio: 1170 / 2532;

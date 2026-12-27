@@ -10,6 +10,7 @@ const MOBILE = [1170, 2532]
  * tone:   'dark' or 'light', whichever matches `surface`
  * layout: 'portrait' puts the phone screenshot beside the highlights on the home
  *         page, 'wide' puts the first detail image above them
+ * shape:  'K', 'A', or 'S', the letter behind the monitor
  */
 export const projects = [
   {
@@ -22,9 +23,10 @@ export const projects = [
     url: 'https://kasatune.vercel.app/',
     urlNote: 'Sign-in required',
     surface: '#0A0A0B',
-    ink: '#F4F4F4',
+    ink: '#FFF4EA',
     tone: 'dark',
     layout: 'portrait',
+    shape: 'K',
     images: {
       // TODO(kasa): add the files, then describe what each screenshot shows in `alt`.
       desktop: projectImage('kasatune/desktop.png', { alt: 'Kasatune on a desktop screen', size: DESKTOP }),
@@ -73,6 +75,7 @@ export const projects = [
     ink: '#0B2A45',
     tone: 'light',
     layout: 'wide',
+    shape: 'S',
     images: {
       // TODO(kasa): blur or crop out anything that identifies people in an incident.
       desktop: projectImage('qrsar/desktop.png', { alt: 'QRSAR on a desktop screen', size: DESKTOP }),

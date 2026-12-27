@@ -1,4 +1,7 @@
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { Link, useParams } from 'react-router'
+import { Letter } from '@/components/brand/Letter'
+import { RevealHeading } from '@/components/motion/RevealHeading'
 import { Picture } from '@/components/ui/Picture'
 import { findProject, nextProject } from '@/data/projects'
 import { Chapter, Facts, Gallery, Points } from '@/features/work/CaseStudy'
@@ -18,11 +21,15 @@ function Project({ project }) {
 
   return (
     <>
-      <article {...sceneProps(project)} data-scene={project.slug} className="pb-12 lg:pb-20">
+      <article {...sceneProps(project)} data-scene={project.slug} className="relative isolate overflow-clip pb-12 lg:pb-20">
+        <Letter name={project.shape} className="-top-10 -right-[10%] -z-10 w-[90%] lg:w-[56%]" />
         <header className="wrap grid-12 gap-y-10 pt-[calc(var(--header-height)+4rem)] pb-14 lg:pt-[calc(var(--header-height)+7rem)] lg:pb-20">
-          <h1 className="col-span-12 -ml-[0.05em] text-[clamp(3rem,13vw,13rem)] leading-[0.85] font-bold tracking-[-0.03em] [font-stretch:120%]">
+          <RevealHeading
+            as="h1"
+            className="col-span-12 -ml-[0.05em] text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.9] font-bold tracking-[-0.03em] [font-stretch:120%]"
+          >
             {project.name}
-          </h1>
+          </RevealHeading>
           <div className="col-span-12 md:col-span-6">
             <p className="type-heading font-normal [text-wrap:pretty]">{project.summary}</p>
             <div className="mt-6">
@@ -57,9 +64,17 @@ function Project({ project }) {
         <nav aria-label="Next project" {...sceneProps(next)} data-scene={next.slug}>
           <Link
             to={`/work/${next.slug}`}
-            className="wrap block py-20 transition-colors duration-200 hover:text-accent-text lg:py-32"
+            viewTransition
+            className="wrap group flex items-center justify-between gap-6 py-16 transition-colors duration-200 hover:text-accent-text lg:py-24"
           >
-            <span className="type-display">Next: {next.name}</span>
+            <span className="type-display">
+              <span className="type-voice">Next:</span> {next.name}
+            </span>
+            <ArrowRightIcon
+              size={48}
+              aria-hidden="true"
+              className="shrink-0 transition-transform duration-250 group-hover:translate-x-3"
+            />
           </Link>
         </nav>
       )}

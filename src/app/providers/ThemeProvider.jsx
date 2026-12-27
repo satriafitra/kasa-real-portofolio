@@ -3,7 +3,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { ThemeContext } from '@/hooks/useTheme'
 
 const STORAGE_KEY = 'kasa-theme' // also read by the inline script in index.html
-const THEME_COLOR = { dark: '#212121', light: '#F4F4F4' }
+const THEME_COLOR = { dark: '#1B1614', light: '#FFF1E4' }
 
 function readPreference() {
   try {

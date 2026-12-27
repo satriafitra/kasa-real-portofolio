@@ -42,9 +42,9 @@ export function Header() {
                 <Link
                   to={item.to}
                   aria-current={active === item.section ? 'true' : undefined}
-                  className="inline-flex min-h-11 items-center font-medium underline decoration-transparent decoration-2 underline-offset-[0.4em] transition-colors duration-200 hover:decoration-current active:text-muted aria-[current]:decoration-accent"
+                  className="inline-flex min-h-11 items-center font-medium transition-colors duration-200 active:text-muted"
                 >
-                  {item.label}
+                  <span className="nav-line">{item.label}</span>
                 </Link>
               </li>
             ))}

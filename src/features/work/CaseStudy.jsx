@@ -1,3 +1,4 @@
+import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
 
 export function Facts({ project }) {
@@ -47,6 +48,8 @@ export function Points({ items }) {
 const spans = ['col-span-12 md:col-span-8', 'col-span-8 md:col-span-3 md:col-start-10', 'col-span-12 md:col-span-9 md:col-start-4']
 const sizes = ['(min-width: 48rem) 66vw, 100vw', '(min-width: 48rem) 25vw, 66vw', '(min-width: 48rem) 75vw, 100vw']
 
+const wipes = ['left', 'up', 'right']
+
 export function Gallery({ project }) {
   const [first, ...rest] = project.images.details
   const images = [first, project.images.mobile, ...rest].filter(Boolean)
@@ -55,7 +58,9 @@ export function Gallery({ project }) {
     <section aria-label="Screenshots" className="wrap grid-12 items-end gap-y-10 py-12 lg:gap-y-16 lg:py-20">
       {images.map((image, index) => (
         <figure key={image.file} className={spans[index % spans.length]}>
-          <Picture image={image} sizes={sizes[index % sizes.length]} />
+          <RevealImage from={wipes[index % wipes.length]}>
+            <Picture image={image} sizes={sizes[index % sizes.length]} />
+          </RevealImage>
           <figcaption className="type-data mt-3 text-muted">{image.caption ?? 'On a phone'}</figcaption>
         </figure>
       ))}

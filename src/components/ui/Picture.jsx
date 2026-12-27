@@ -64,7 +64,10 @@ export function Picture({ image, portrait, sizes = '100vw', priority = false, fi
             decoding="async"
             onLoad={() => setStatus('loaded')}
             onError={() => setStatus('error')}
-            className="size-full object-cover object-top"
+            className={cn(
+              'size-full object-cover object-top transition-opacity duration-300',
+              status === 'loading' && 'opacity-0',
+            )}
           />
         </picture>
       )}

@@ -18,10 +18,10 @@ export function SocialLinks({ className }) {
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 underline decoration-transparent decoration-2 underline-offset-[0.35em] transition-colors duration-200 hover:text-accent-text hover:decoration-current active:text-text"
+              className="inline-flex min-h-11 items-center gap-2 transition-colors duration-200 active:text-accent-text"
             >
               {Icon && <Icon size={20} aria-hidden="true" />}
-              {label}
+              <span className="nav-line">{label}</span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </li>

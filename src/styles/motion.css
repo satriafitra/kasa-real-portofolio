@@ -1,0 +1,157 @@
+/* The orange that moves: wide bands sliding along one direction, with a soft light
+   drifting over them. Both are transforms on oversized layers, clipped by the parent.
+   Every stop keeps #212121 text above 4.5:1. */
+.flow {
+  --band: 90cqmax;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #ff5722;
+}
+
+.flow::before,
+.flow::after {
+  content: '';
+  position: absolute;
+}
+
+/* The bands repeat every --band along 115deg. Sliding by band / sin(115deg) lines them
+   up again, so the loop has no visible start. */
+.flow::before {
+  inset: 0 0 0 calc(var(--band) / -0.906);
+  background: repeating-linear-gradient(
+    115deg,
+    #ff5722 0,
+    #ff6a22 calc(var(--band) * 0.18),
+    #ff9800 calc(var(--band) * 0.36),
+    #ffb95a calc(var(--band) * 0.46),
+    #ff8a14 calc(var(--band) * 0.58),
+    #ff5722 calc(var(--band) * 0.78),
+    #ff5722 var(--band)
+  );
+  animation: flow-slide 16s linear infinite;
+}
+
+.flow::after {
+  width: 90cqmax;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  background: radial-gradient(closest-side, rgb(255 204 128 / 0.75), rgb(255 204 128 / 0));
+  animation: flow-drift 13s ease-in-out infinite alternate;
+}
+
+@keyframes flow-slide {
+  to {
+    transform: translateX(calc(var(--band) / 0.906));
+  }
+}
+
+@keyframes flow-drift {
+  from {
+    transform: translate(-95%, -20%);
+  }
+  to {
+    transform: translate(-10%, -75%);
+  }
+}
+
+/* Slanted like the legs of the A. The slant sits on its own layer so the label and
+   the focus ring stay straight. */
+.btn-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  transform: skewX(-12deg);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.btn-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1px;
+  background: linear-gradient(100deg, var(--accent-soft), var(--accent-end, #ff9800));
+  transform: translateX(-102%);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) > .btn-fill {
+  transform: skewX(-12deg) scaleX(1.03);
+}
+
+:is(a, button):is(:hover, :focus-visible) > .btn-fill::after {
+  transform: none;
+}
+
+:is(a, button):active > .btn-fill {
+  transform: skewX(-12deg) scale(0.97);
+}
+
+button:disabled > .btn-fill::after {
+  display: none;
+}
+
+[data-tone='accent'] .btn-fill {
+  --accent-end: #fff4ea;
+}
+
+/* The pause button in the hero sets this. */
+[data-motion='paused'] .flow::before,
+[data-motion='paused'] .flow::after {
+  animation-play-state: paused;
+}
+
+/* Page changes: a short cross-fade. The new page is usable right away. */
+::view-transition-old(root) {
+  animation: page-out 120ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 260ms ease-out both;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow::before,
+  .flow::after {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Line masks from RevealHeading would cut off descenders at tight line heights. */
+.reveal-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
