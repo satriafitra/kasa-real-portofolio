@@ -6,15 +6,15 @@
     opacity 400ms;
 }
 
-/* Black rises over a screenshot: dark enough behind the text for any picture, clear above it.
-   On narrow slides the text takes up more of the height. */
+/* Black rises over a screenshot, only as high as the text, so the rest of the picture stays clear. */
 .slide-shade {
-  background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.78) 32%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.16) 72%, transparent 88%);
+  background: linear-gradient(to top, #000, rgb(0 0 0 / 0.9) 30%, rgb(0 0 0 / 0.5) 41%, transparent 58%);
 }
 
+/* Narrow slides are taller than the picture, which ends a quarter of the way up. */
 @media (width < 48rem) {
   .slide-shade {
-    background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.8) 45%, rgb(0 0 0 / 0.6) 64%, rgb(0 0 0 / 0.16) 84%, transparent);
+    background: linear-gradient(to top, #000 25%, rgb(0 0 0 / 0.86) 36%, rgb(0 0 0 / 0.6) 46%, transparent 62%);
   }
 }
 

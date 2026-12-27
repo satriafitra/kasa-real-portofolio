@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 import { sceneProps } from '@/lib/scene'
 
 /**
- * One 16:9 slide: the project's screenshot, or a letter in its colors until there is one.
+ * One slide: the project's screenshot, or a letter in its colors until there is one.
  * With a `slug`, the whole slide is a link to the project's own page.
  */
 export function ProjectSlide({ project }) {
@@ -20,8 +20,9 @@ export function ProjectSlide({ project }) {
       className="relative isolate flex size-full flex-col justify-end overflow-hidden rounded-lg"
     >
       {image ? (
-        <div className="absolute inset-0 -z-10">
-          <Picture fill image={image} sizes="(min-width: 64rem) 56vw, 84vw" />
+        // On a phone the slide is taller than the picture, which leaves room for the text below it.
+        <div className="absolute inset-0 -z-10 bg-[#000]">
+          <Picture image={image} sizes="(min-width: 64rem) 56vw, 84vw" className="portrait:aspect-video" />
           <div className="slide-shade absolute inset-0" />
         </div>
       ) : (

@@ -62,7 +62,7 @@ export function Carousel({ projects, running }) {
     >
       <ul
         aria-live={paused ? 'polite' : 'off'}
-        className="relative mx-auto aspect-video w-[84vw] touch-pan-y select-none lg:w-[56vw]"
+        className="relative mx-auto aspect-4/3 w-[84vw] touch-pan-y select-none md:aspect-video lg:w-[56vw]"
         onPointerDown={(event) => {
           swipeFrom.current = event.clientX
         }}
