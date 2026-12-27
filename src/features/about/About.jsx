@@ -25,10 +25,6 @@ export function About() {
               </p>
             ))}
           </div>
-          <div className="mt-8">
-            <h3 className="font-semibold">What I use</h3>
-            <p className="type-body text-muted">{about.tools.join(', ')}</p>
-          </div>
           {profile.cv && (
             <TextLink href={profile.cv} className="mt-4 font-semibold">
               Download my CV (PDF)

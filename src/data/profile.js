@@ -37,6 +37,4 @@ export const about = {
     { title: 'Design systems', body: 'One set of colors, type, and components that a whole product can share.' },
     { title: 'Logo design', body: 'Marks drawn as vectors in Adobe Illustrator.' },
   ],
-  // TODO(kasa): complete the list of tools.
-  tools: ['React', 'Vite', 'Adobe Illustrator'],
 }

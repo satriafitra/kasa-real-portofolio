@@ -20,7 +20,9 @@ npm run dev
 1. Put the screenshots in `src/assets/projects/<slug>/`: `desktop.png` (at least 2560×1440), `mobile.png` (at least 1170×2532), and any `detail-*.png`.
 2. Add an object to `projects` in `src/data/projects.js`.
 
-AVIF and WebP versions are made automatically before `dev` and `build`. If you add a screenshot while the dev server is running, run `npm run images`. A missing screenshot shows up as a placeholder with its file name, and fields left as `null` or `[]` are hidden.
+AVIF and WebP versions are made automatically before `dev` and `build`. If you add a screenshot while the dev server is running, run `npm run images`. Only `desktop.png` is required: without it a placeholder shows the file name, while other missing screenshots and fields left as `null` or `[]` are hidden.
+
+The tools in "What I build with" are in `src/data/stack.js`; their versions come from `package.json`.
 
 Personal details are in `src/data/profile.js`. The hero photo is `src/assets/profile/portrait.png`, a cutout with a transparent background; replace the file to change it, and update its `size` in the profile. To add a CV, save it as `public/cv-satria-fitra.pdf`. Search for `TODO(kasa)` to see what is still missing.
 

@@ -30,7 +30,7 @@ function PortraitDetails({ project }) {
 
 /** A wide screenshot runs off the right edge, with the list set as rows below. */
 function WideDetails({ project }) {
-  const image = project.images.details[0] ?? project.images.desktop
+  const image = project.images.details.find(({ src }) => src) ?? project.images.desktop
   return (
     <>
       <RevealImage from="right" className="-mr-(--gutter) md:ml-[16.6667%]">

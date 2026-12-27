@@ -10,11 +10,11 @@ export function Portrait({ className }) {
 
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={portrait.avif} sizes="(min-width: 64rem) 39vw, 82vw" />
+      <source type="image/avif" srcSet={portrait.avif} sizes="(min-width: 64rem) 29vw, 62vw" />
       <img
         src={portrait.src}
         srcSet={portrait.webp}
-        sizes="(min-width: 64rem) 39vw, 82vw"
+        sizes="(min-width: 64rem) 29vw, 62vw"
         alt={portrait.alt}
         width={portrait.width}
         height={portrait.height}

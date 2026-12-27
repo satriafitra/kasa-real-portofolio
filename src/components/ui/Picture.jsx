@@ -19,8 +19,9 @@ function Placeholder({ image, className }) {
  */
 export function Picture({ image, portrait, sizes = '100vw', priority = false, fill = false, className }) {
   const [status, setStatus] = useState('loading')
-  const swap = portrait && portrait !== image
-  const missing = !image.src || (swap && !portrait.src)
+  // Without a file, the portrait version falls back to the main image.
+  const swap = portrait?.src && portrait !== image
+  const missing = !image.src
 
   const sources = swap ? [{ ...portrait, media: '(orientation: portrait)' }, image] : [image]
   const ratio = {
@@ -38,10 +39,7 @@ export function Picture({ image, portrait, sizes = '100vw', priority = false, fi
       )}
     >
       {missing && (
-        <>
-          <Placeholder image={image} className={cn('absolute inset-0 flex', swap && 'portrait:hidden')} />
-          {swap && <Placeholder image={portrait} className="absolute inset-0 hidden portrait:flex" />}
-        </>
+        <Placeholder image={image} className="absolute inset-0 flex" />
       )}
       {!missing && status === 'error' && (
         <span className="type-data absolute inset-0 flex items-end p-[1em] text-muted">

@@ -99,6 +99,42 @@ test('background motion can be paused', async ({ page }) => {
   await expect.poll(running).toBe(0)
 })
 
+test('the beat maker plays, changes, and stops', async ({ page }) => {
+  await page.goto('/')
+  const maker = page.getByRole('region', { name: /Make it a beat/ })
+  await maker.scrollIntoViewIfNeeded()
+
+  const step = maker.getByRole('button', { name: 'Kick, step 2' })
+  await expect(step).toHaveAttribute('aria-pressed', 'false')
+  await step.click()
+  await expect(step).toHaveAttribute('aria-pressed', 'true')
+  await step.press('ArrowRight')
+  await expect(maker.getByRole('button', { name: 'Kick, step 3' })).toBeFocused()
+
+  await maker.getByRole('button', { name: 'Play the beat' }).click()
+  await expect(maker.getByRole('button', { name: 'Stop' })).toBeVisible()
+  // The current step is highlighted only once the audio clock reaches it.
+  await expect(maker.locator('[aria-pressed="true"] .bg-accent-soft').first()).toBeVisible()
+
+  await maker.getByRole('button', { name: 'Clear' }).click()
+  await expect(maker.locator('[aria-pressed="true"]')).toHaveCount(0)
+  await maker.getByRole('button', { name: 'Surprise me' }).click()
+  await expect(maker.locator('[aria-pressed="true"]')).not.toHaveCount(0)
+
+  // Leaving the section stops the sound, because the Stop button is gone too.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(maker.getByRole('button', { name: 'Play the beat' })).toBeAttached()
+})
+
+test('Home in the menu goes back to the top', async ({ page }) => {
+  await page.goto('/#about')
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  if (await menu.isVisible()) await menu.click()
+  await page.getByRole('link', { name: 'Home', exact: true }).locator('visible=true').first().click()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
@@ -107,7 +143,8 @@ test.describe('with reduced motion', () => {
     await scrollThrough(page)
     const state = await page.evaluate(() => ({
       pinned: getComputedStyle(document.querySelector('.mz-stage')).position === 'sticky',
-      moving: document.getAnimations().filter((a) => a.playState === 'running').length,
+      // Transitions are cut to 0.01 ms, which is a change of state and not a movement.
+      moving: document.getAnimations().filter((a) => a.effect.getComputedTiming().duration > 1).length,
       hidden: [...document.querySelectorAll('main h2, main h3, main p')].filter((e) => !e.checkVisibility({ opacityProperty: true })).length,
     }))
     expect(state).toEqual({ pinned: false, moving: 0, hidden: 0 })

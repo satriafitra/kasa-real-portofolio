@@ -3,10 +3,12 @@ import { RevealHeading } from '@/components/motion/RevealHeading'
 import { CopyButton } from '@/components/ui/CopyButton'
 import { SocialLinks } from '@/components/ui/SocialLinks'
 import { profile } from '@/data/profile'
+import { useLocalTime } from '@/hooks/useLocalTime'
 import { contactScene, sceneProps } from '@/lib/scene'
 
 export function Contact() {
   const email = useRef(null)
+  const time = useLocalTime('Asia/Jakarta')
 
   return (
     <section
@@ -53,7 +55,8 @@ export function Contact() {
           </div>
           <div>
             <dt className="type-data">Based in</dt>
-            <dd className="font-semibold">{profile.location} (UTC+7)</dd>
+            <dd className="font-semibold">{profile.location}</dd>
+            <dd className="type-data">It’s {time} there now</dd>
           </div>
         </dl>
       </div>

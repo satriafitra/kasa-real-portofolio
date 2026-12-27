@@ -3,14 +3,16 @@ import { About } from '@/features/about/About'
 import { ServiceStrip } from '@/features/about/ServiceStrip'
 import { Contact } from '@/features/contact/Contact'
 import { Hero } from '@/features/hero/Hero'
+import { Play } from '@/features/play/Play'
 import { MoreWork } from '@/features/work/MoreWork'
 import { ProjectScene } from '@/features/work/ProjectScene'
+import { Stack } from '@/features/stack/Stack'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export function HomePage() {
   usePageMeta(
     'KASA | Satria Fitra, frontend developer',
-    'Satria Fitra is a frontend developer in Cianjur, Indonesia, building web interfaces under the name KASA.',
+    'Satria Fitra (KASA) is a frontend developer and UI/UX designer in Cianjur, Indonesia, working on web and mobile apps.',
   )
 
   return (
@@ -24,6 +26,8 @@ export function HomePage() {
       </div>
       <ServiceStrip />
       <About />
+      <Stack />
+      <Play />
       <Contact />
     </>
   )

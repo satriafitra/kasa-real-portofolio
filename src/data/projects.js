@@ -28,9 +28,16 @@ export const projects = [
     layout: 'portrait',
     shape: 'K',
     images: {
-      // TODO(kasa): add the files, then describe what each screenshot shows in `alt`.
-      desktop: projectImage('kasatune/desktop.png', { alt: 'Kasatune on a desktop screen', size: DESKTOP }),
-      mobile: projectImage('kasatune/mobile.png', { alt: 'Kasatune on a phone', size: MOBILE }),
+      desktop: projectImage('kasatune/desktop.png', {
+        alt: 'The Kasatune start page: a row of album covers beside the form to log in',
+        size: DESKTOP,
+      }),
+      mobile: projectImage('kasatune/mobile.png', {
+        alt: 'Kasatune on a phone: recent songs, the number one in Indonesia, charts, and the player bar',
+        caption: 'Home on a phone, with the player bar above the menu',
+        size: MOBILE,
+      }),
+      // TODO(kasa): add detail-lyrics.png and detail-charts.png. They stay hidden until then.
       details: [
         projectImage('kasatune/detail-lyrics.png', {
           alt: 'Synced lyrics in Kasatune',
@@ -77,13 +84,17 @@ export const projects = [
     layout: 'wide',
     shape: 'S',
     images: {
-      // TODO(kasa): blur or crop out anything that identifies people in an incident.
-      desktop: projectImage('qrsar/desktop.png', { alt: 'QRSAR on a desktop screen', size: DESKTOP }),
-      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone', size: MOBILE }),
+      // Blur or crop out anything that identifies people in an incident.
+      desktop: projectImage('qrsar/desktop.png', {
+        alt: 'The QRSAR map page: search and rescue operations across Indonesia, with a button for map layers',
+        size: DESKTOP,
+      }),
+      // TODO(kasa): add mobile.png and detail-layers.png. They stay hidden until then.
+      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone', caption: 'On a phone', size: MOBILE }),
       details: [
         projectImage('qrsar/detail-map.png', {
-          alt: 'Map of search and rescue operations in QRSAR',
-          caption: 'Operations map',
+          alt: 'Close-up of the QRSAR map, with markers grouped by area across Indonesia',
+          caption: 'Operations map, drawn with Leaflet on OpenStreetMap data',
           size: DESKTOP,
         }),
         projectImage('qrsar/detail-layers.png', {

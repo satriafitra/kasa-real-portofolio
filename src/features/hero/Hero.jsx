@@ -65,6 +65,7 @@ export function Hero() {
   return (
     <section
       ref={root}
+      data-section="home"
       aria-labelledby="hero-title"
       className="wrap relative isolate grid overflow-clip pt-[calc(var(--header-height)+1.5rem)] lg:min-h-[max(100svh,40rem)] lg:content-center lg:pt-(--header-height)"
     >
@@ -75,7 +76,7 @@ export function Hero() {
       />
       <Intro />
       {/* The letter is placed relative to the photo, so the head stays inside it at any size. */}
-      <div className="relative -mr-(--gutter) mt-10 [clip-path:inset(-100vh_-100vw_0)] ml-auto w-[min(82vw,26rem)] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[min(38.5vw,max(61.6svh,24.5rem))]">
+      <div className="relative -mr-(--gutter) mt-10 [clip-path:inset(-100vh_-100vw_0)] ml-auto w-[min(62vw,20rem)] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[min(30vw,max(48svh,19rem))]">
         <Letter name="A" flow data-drift="70" className="bottom-[-3%] left-[-54%] w-[192%]" />
         <Portrait className="relative block" />
       </div>

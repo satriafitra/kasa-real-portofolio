@@ -14,5 +14,7 @@ Dials: ENERGY 3 / RHYTHM 3 / MOTION 3.
 | Slanted buttons | Same slope as the legs of the A. |
 | Portrait on the right, cropped by the screen edge | The photo is a selfie, so the arm leaves through the edge of the page instead of ending in the air. |
 | Monitor zoom | The main moment. Everything around it moves less. |
+| Beat maker | A reason to stay, and it belongs here: the four letters are the instruments, and Kasatune is a music project. Silent until someone presses a button. |
+| Tools shown with where they are used | A row of logos proves nothing. Each name points at something the visitor can see on this site. |
 
 Limits: one orange focal point per screen, no blur or glass, no card grids, no invented numbers or quotes. Looping motion has a pause button and is off with `prefers-reduced-motion`.

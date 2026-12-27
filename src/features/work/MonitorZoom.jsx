@@ -94,7 +94,7 @@ export function MonitorZoom({ project, priority, children }) {
               image={desktop}
               portrait={mobile}
               priority={priority}
-              sizes="(orientation: portrait) max(100vw, 47vh), max(100vw, 178vh)"
+              sizes={`${mobile.src ? '(orientation: portrait) max(100vw, 47vh), ' : ''}max(100vw, 189vh)`}
             />
             <div className="mz-blend" aria-hidden="true" />
           </div>
