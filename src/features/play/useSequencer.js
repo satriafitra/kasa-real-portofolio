@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { openAudio } from '@/lib/audio'
 import { STEPS, tracks } from './pattern'
-import { openAudio, playSound } from './sounds'
+import { playSound } from './sounds'
 
 const LOOKAHEAD = 0.12
 

@@ -1,4 +1,22 @@
-import { body, colors, curls, farLeg, head, leg, letterZ, standing, steps, tails } from './sprites'
+import {
+  archedBody,
+  body,
+  colors,
+  curls,
+  farLeg,
+  hangingTail,
+  hangs,
+  head,
+  leg,
+  letterZ,
+  pawDown,
+  pawUp,
+  puffedTail,
+  scratches,
+  standing,
+  steps,
+  tails,
+} from './sprites'
 
 /** One path per color, made of horizontal runs of pixels. */
 function toPaths(rows) {
@@ -30,7 +48,12 @@ function Sprite({ rows, x = 0, y = 0, className }) {
 }
 
 /** Shows its children one after another. Without animation, only the first is visible. */
-const frame = (index, count) => ({ className: 'cat-frame', style: { '--frame': index }, 'data-frames': count, 'data-rest': index > 0 || undefined })
+const frame = (index, count) => ({
+  className: 'cat-frame',
+  style: { '--frame': index },
+  'data-frames': count,
+  'data-rest': index > 0 || undefined,
+})
 
 function Legs({ pose, near }) {
   const poses = pose === 'walk' ? steps : standing
@@ -84,11 +107,49 @@ function Curled() {
   )
 }
 
+function Angry() {
+  return (
+    <>
+      <Sprite rows={farLeg} x={9} y={17} />
+      <Sprite rows={farLeg} x={17} y={17} />
+      <Sprite rows={puffedTail} y={4} />
+      <Sprite rows={archedBody} x={4} y={8} />
+      <Sprite rows={leg} x={5} y={17} />
+      <Sprite rows={head.angry} x={17} y={2} />
+      <g {...frame(0, 2)}>
+        <Sprite rows={pawUp} x={20} y={4} />
+      </g>
+      <g {...frame(1, 2)}>
+        <Sprite rows={pawDown} x={19} y={12} />
+        <Sprite rows={scratches} x={31} y={5} />
+      </g>
+    </>
+  )
+}
+
+/** Hangs from the middle of its top edge, where the pointer holds it. */
+function Hanging() {
+  return (
+    <>
+      <Sprite rows={hangingTail} x={18} y={14} />
+      {hangs.map((rows, index) => (
+        <g key={index} {...frame(index, 2)}>
+          <Sprite rows={rows} x={10} y={10} />
+        </g>
+      ))}
+      <Sprite rows={head.awake} x={9} />
+    </>
+  )
+}
+
+const special = { sleep: Curled, angry: Angry, hang: Hanging }
+
 /** A white and orange pixel cat facing right, 30 by 21 pixels, with its feet on the last row. */
 export function CatDrawing({ pose }) {
+  const Pose = special[pose] ?? Upright
   return (
     <svg viewBox="0 0 30 21" aria-hidden="true" className="block w-full overflow-visible">
-      {pose === 'sleep' ? <Curled /> : <Upright pose={pose} />}
+      <Pose pose={pose} />
     </svg>
   )
 }

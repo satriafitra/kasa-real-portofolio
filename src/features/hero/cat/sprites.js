@@ -14,6 +14,20 @@ const mouth = ['kwpwwwppwwwpk', '.kwwwwkkwwwk.', '..kkkkkkkkk..']
 export const head = {
   awake: [...earsAndForehead, 'koowkwwwwkwwk', 'kwwwkwwwwkwwk', ...mouth],
   asleep: [...earsAndForehead, 'koowwwwwwwwwk', 'kwwkkwwwkkwwk', ...mouth],
+  // Ears flat, brows down, teeth out.
+  angry: [
+    '.............',
+    '.............',
+    'kkk.......kkk',
+    'kookkkkkkkwwk',
+    'koooowwwwwwwk',
+    'kooowwwwwwwwk',
+    'kookwwwwwwkwk',
+    'kwwkkwwwwkkwk',
+    'kwwwkwkkwkwwk',
+    '.kwwwkppkwwk.',
+    '..kkkkkkkkk..',
+  ],
 }
 
 export const body = [
@@ -27,6 +41,46 @@ export const body = [
   '.ksssssssssssssk.',
   '..kkkkkkkkkkkkk..',
 ]
+
+/** The same body with the back up. */
+export const archedBody = ['.....kkkkkkk.....', '...kkwooooowkk...', '.kkwwooooooowwkk.', ...body.slice(2)]
+
+export const puffedTail = ['.kkkk..', 'kooook.', 'kooook.', 'koooook', 'kwwwwwk', '.kwwwk.', '.kwwwkk', '..kwwww', '...kkkk']
+
+/** A front paw, raised and then brought down, and the marks it leaves in the air. */
+export const pawUp = [
+  '.........kkkk.',
+  '........kwwwwk',
+  '........kwwwwk',
+  '........kwwwk.',
+  '.......kwwwk..',
+  '.......kwwwk..',
+  '......kwwwk...',
+  '.....kwwwwk...',
+  'kkkkkwwwwk....',
+  'wwwwwwwwk.....',
+  'wwwwwwwk......',
+  'kkkkkkk.......',
+]
+export const pawDown = ['kkkkkkkkkk...', 'wwwwwwwwwwkk.', 'wwwwwwwwwwwwk', 'kkkkkkkkwwwwk', '........kkkk.']
+export const scratches = ['...t...t...t', '..tt..tt..tt', '..t...t...t.', '.tt..tt..tt.', '.t...t...t..', 't...t...t...']
+
+// Held by the scruff: the body hangs down and the back legs kick in turn.
+const hanging = [
+  '..kwwwwwk..',
+  '.kwwwwwwwk.',
+  'kwkwwwwwkwk',
+  'kwkwwwwwkwk',
+  'kkkoowwwkkk',
+  '.koooowwwk.',
+  '.kooowwwwk.',
+  '.kwwkkkwwk.',
+]
+export const hangs = [
+  [...hanging, '.kwwk.kwwk.', '.kwwk.kkkk.', '.kkkk......'],
+  [...hanging, '.kwwk.kwwk.', '.kkkk.kwwk.', '......kkkk.'],
+]
+export const hangingTail = ['kkk....', 'wwwk...', 'kkwwk..', '..kwwk.', '...kwk.', '...kook', '...kook', '....kk.']
 
 export const tails = [
   ['.kkk...', 'koook..', 'kook...', 'kwk....', 'kwk....', 'kwwk...', '.kwwkk.', '..kwwww', '...kkkk'],

@@ -2,9 +2,10 @@ import { EraserIcon, PlayIcon, ShuffleIcon, StopIcon } from '@phosphor-icons/rea
 import { useEffect, useRef, useState } from 'react'
 import { RevealHeading } from '@/components/motion/RevealHeading'
 import { Button } from '@/components/ui/Button'
+import { openAudio } from '@/lib/audio'
 import { gsap, MOTION_OK } from '@/lib/gsap'
 import { emptyBeat, firstBeat, isEmpty, randomBeat, toggleStep, trackForKey, tracks } from './pattern'
-import { openAudio, playSound } from './sounds'
+import { playSound } from './sounds'
 import { StepGrid } from './StepGrid'
 import { useSequencer } from './useSequencer'
 

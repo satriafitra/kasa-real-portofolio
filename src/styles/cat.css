@@ -24,6 +24,15 @@
     --time: 0.8s;
   }
 
+  /* One swipe, in time with the sound in voice.js. */
+  .cat[data-pose='angry'] .cat-frame[data-frames='2'] {
+    --time: 0.32s;
+  }
+
+  .cat[data-pose='hang'] .cat-frame[data-frames='2'] {
+    --time: 0.36s;
+  }
+
   .cat-frame[data-frames='4'] {
     --time: 0.56s;
     animation: cat-frame-4 var(--time) step-end calc(var(--frame) * var(--time) / 4 - var(--time)) infinite;

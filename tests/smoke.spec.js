@@ -126,14 +126,47 @@ test('the beat maker plays, changes, and stops', async ({ page }) => {
   await expect(maker.getByRole('button', { name: 'Play the beat' })).toBeAttached()
 })
 
-test('the cat climbs the A, sleeps, and can be woken', async ({ page }) => {
+test('the cat climbs the A, sleeps, wakes, gets angry, and can be carried', async ({ page }) => {
   await page.goto('/')
   const asleep = page.getByRole('button', { name: 'Wake the cat' })
-  const awake = page.getByRole('button', { name: /The cat is climbing/ })
+  const awake = page.getByRole('button', { name: 'Annoy the cat' })
   await expect(awake).toBeAttached()
   await expect(asleep).toBeAttached({ timeout: 18_000 })
   await asleep.click()
   await expect(awake).toBeAttached()
+  await awake.click()
+  await expect(page.locator('.cat[data-pose="angry"]')).toBeAttached()
+  await expect(page.locator('.cat[data-pose="awake"]')).toBeAttached()
+
+  const { x, y } = await awake.boundingBox()
+  await page.mouse.move(x + 20, y + 20)
+  await page.mouse.down()
+  // Down past the top of the A, so the cat misses it and has to climb again.
+  await page.mouse.move(x - 60, y + 200, { steps: 5 })
+  await expect(page.locator('body > .cat')).toBeVisible()
+  await page.mouse.up()
+  await expect(page.locator('body > .cat')).toHaveCount(0)
+  await expect(page.locator('.cat[data-pose="walk"]')).toBeAttached()
+})
+
+test('more projects open as slides that move with the arrows and by themselves', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Show more projects' }).click()
+  const slider = page.getByRole('region', { name: 'More projects', exact: true })
+  const current = slider.locator('li:not([inert]) h3')
+  await expect(slider.locator('li')).toHaveCount(6)
+  await expect(current).toHaveText('Web app')
+  await slider.getByRole('button', { name: 'Next project' }).click()
+  await expect(current).toHaveText('Mobile app')
+  await slider.getByRole('button', { name: 'Previous project' }).click()
+  await expect(current).toHaveText('Web app')
+
+  // Away from the slider, it goes on alone.
+  await page.evaluate(() => document.activeElement.blur())
+  await page.mouse.move(1, 1)
+  await expect(current).not.toHaveText('Web app', { timeout: 9000 })
+  await page.getByRole('button', { name: 'Show fewer projects' }).click()
+  await expect(page.locator('#more-projects')).toHaveAttribute('inert', '')
 })
 
 test('Home in the menu goes back to the top', async ({ page }) => {
@@ -155,7 +188,10 @@ test.describe('with reduced motion', () => {
       pinned: getComputedStyle(document.querySelector('.mz-stage')).position === 'sticky',
       // Transitions are cut to 0.01 ms, which is a change of state and not a movement.
       moving: document.getAnimations().filter((a) => a.effect.getComputedTiming().duration > 1).length,
-      hidden: [...document.querySelectorAll('main h2, main h3, main p')].filter((e) => !e.checkVisibility({ opacityProperty: true })).length,
+      // Slides that are not the current one are inert and hidden on purpose.
+      hidden: [...document.querySelectorAll('main :is(h2, h3, p):not([inert] *)')].filter(
+        (e) => !e.checkVisibility({ opacityProperty: true }),
+      ).length,
     }))
     expect(state).toEqual({ pinned: false, moving: 0, hidden: 0 })
   })
