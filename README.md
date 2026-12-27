@@ -24,7 +24,7 @@ AVIF and WebP versions are made automatically before `dev` and `build`. If you a
 
 The tools in "What this site runs on" are in `src/data/stack.js`; their versions come from `package.json`. The languages and frameworks in About are in `src/data/skills.js`; to add one, save its logo as `src/assets/logos/<id>.svg` and add a line. The logos come from [Devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0); each belongs to its owner.
 
-Personal details are in `src/data/profile.js`. The hero photo is `src/assets/profile/portrait.png`, a cutout with a transparent background; replace the file to change it, and update its `size` in the profile. To add a CV, save it as `public/cv-satria-fitra.pdf`. Search for `TODO(kasa)` to see what is still missing.
+Personal details are in `src/data/profile.js`. The hero photo is `src/assets/profile/portrait.png`, a cutout with a transparent background; replace the file to change it, and update its `size` in the profile. The CV behind the "Get CV" button is `public/cv-satria-fitra.pdf`; replace the file to update it, or delete it to hide the button. Anyone can download it, so leave out private details such as a phone number. Search for `TODO(kasa)` to see what is still missing.
 
 ## Design
 

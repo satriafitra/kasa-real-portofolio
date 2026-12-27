@@ -6,6 +6,7 @@ import { findProject } from '@/data/projects'
 import { useSectionTracking } from '@/hooks/useSectionTracking'
 import { cn } from '@/lib/cn'
 import { contactScene, sceneProps } from '@/lib/scene'
+import { CvButton } from './CvButton'
 import { MobileMenu } from './MobileMenu'
 
 export function Header() {
@@ -51,6 +52,9 @@ export function Header() {
           </ul>
         </nav>
         <div className="-mr-2.5 flex items-center">
+          <div className="mr-2 md:mr-4">
+            <CvButton />
+          </div>
           <ThemeToggle />
           <MobileMenu active={active} />
         </div>

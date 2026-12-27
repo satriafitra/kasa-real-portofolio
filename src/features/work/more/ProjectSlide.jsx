@@ -5,8 +5,7 @@ import { sceneProps } from '@/lib/scene'
 
 /** One 16:9 slide: the project's screenshot, or a letter in its colors until there is one. */
 export function ProjectSlide({ project }) {
-  const { name, summary, role, year, url, image, shape, template } = project
-  const facts = [role, year].filter(Boolean).join(', ')
+  const { name, summary, made, url, image, shape } = project
   const { style, ...tone } = sceneProps(project)
 
   return (
@@ -22,16 +21,13 @@ export function ProjectSlide({ project }) {
       ) : (
         <Letter name={shape} className="-top-[12%] -right-[8%] -z-10 w-[72%]" />
       )}
-      {template && (
-        <p className="type-data absolute top-[6%] left-[4.5%] border-2 border-dashed border-current px-3 py-1">Template</p>
-      )}
       <div className="flex items-end justify-between gap-6 px-[4.5%] py-[4%] data-image:bg-bg" data-image={image ? '' : undefined}>
         <div>
           <h3 className="text-[clamp(1.375rem,3.2vw,3rem)] leading-tight font-bold tracking-[-0.015em] [font-stretch:112%]">
             {name}
           </h3>
-          <p className="type-data mt-1 max-w-[44ch] sm:text-base">{summary}</p>
-          {facts && <p className="type-data text-muted">{facts}</p>}
+          <p className="type-body mt-1 max-w-[44ch] font-medium max-sm:text-[0.9375rem] max-sm:leading-snug">{summary}</p>
+          <p className="type-data">{made}</p>
         </div>
         {url && (
           <a

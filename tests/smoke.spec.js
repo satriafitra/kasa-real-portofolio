@@ -159,18 +159,28 @@ test('more projects open as slides that move with the arrows and by themselves',
   const slider = page.getByRole('region', { name: 'More projects', exact: true })
   const current = slider.locator('li:not([inert]) h3')
   await expect(slider.locator('li')).toHaveCount(6)
-  await expect(current).toHaveText('Web app')
+  await expect(current).toHaveText('VinylTab: Music')
   await slider.getByRole('button', { name: 'Next project' }).click()
-  await expect(current).toHaveText('Mobile app')
+  await expect(current).toHaveText('AkvaScan')
   await slider.getByRole('button', { name: 'Previous project' }).click()
-  await expect(current).toHaveText('Web app')
+  await expect(current).toHaveText('VinylTab: Music')
 
   // Away from the slider, it goes on alone.
   await page.evaluate(() => document.activeElement.blur())
   await page.mouse.move(1, 1)
-  await expect(current).not.toHaveText('Web app', { timeout: 9000 })
+  await expect(current).not.toHaveText('VinylTab: Music', { timeout: 9000 })
   await page.getByRole('button', { name: 'Show fewer projects' }).click()
   await expect(page.locator('#more-projects')).toHaveAttribute('inert', '')
+})
+
+test('the header offers the CV as a PDF, on every page', async ({ page }) => {
+  for (const path of ['/', '/work/kasatune']) {
+    await page.goto(path)
+    const button = page.getByRole('banner').getByRole('link', { name: 'Get CV (PDF)' })
+    await expect(button).toBeVisible()
+    const [download] = await Promise.all([page.waitForEvent('download'), button.click()])
+    expect(download.suggestedFilename()).toBe('CV-Satria-Fitra-Alamsyah.pdf')
+  }
 })
 
 test('Home in the menu goes back to the top', async ({ page }) => {

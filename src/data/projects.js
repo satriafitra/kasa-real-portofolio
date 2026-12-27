@@ -17,9 +17,9 @@ export const projects = [
     slug: 'kasatune',
     name: 'Kasatune',
     summary: 'A web music player with synced lyrics, playlists, and charts from Indonesia and the rest of the world.',
-    role: null, // TODO(kasa)
+    role: 'Fullstack developer',
     year: null, // TODO(kasa)
-    stack: [], // TODO(kasa)
+    stack: ['React', 'TypeScript', 'Go'],
     url: 'https://kasatune.vercel.app/',
     urlNote: 'Sign-in required',
     surface: '#0A0A0B',
@@ -73,9 +73,9 @@ export const projects = [
     name: 'QRSAR',
     summary:
       "Quick Response Search and Rescue, the operations information system of Basarnas, Indonesia’s search and rescue agency.",
-    role: null, // TODO(kasa): the exact part you worked on
+    role: 'Fullstack developer, public landing page',
     year: null, // TODO(kasa)
-    stack: [], // TODO(kasa)
+    stack: ['React', 'Java'],
     url: 'https://qrsar.basarnas.go.id/',
     urlNote: null,
     surface: '#FFFFFF',
@@ -127,30 +127,77 @@ export const projects = [
 ]
 
 /**
- * The slides behind "Show more projects" on the home page.
+ * The slides behind "Show more projects" on the home page. Delete a slide, or empty the
+ * list, to hide it.
  *
- * TODO(kasa): these six are templates. To fill one in, set `name`, `summary`, `role`,
- * `year`, and `url`, add image: projectImage('<slug>/cover.png', { alt, size: [1920, 1080] }),
- * and remove `template`. The slides are 16:9. Delete a slide, or empty the list, to hide it.
+ * TODO(kasa): add a 16:9 screenshot to each one with
+ * image: projectImage('<id>/cover.png', { alt, size: [1920, 1080] }). Until then a slide
+ * shows a letter in its own colors. Set `url` where the project can be opened.
  *
+ * made: how it was made, shown under the summary.
  * surface, ink, tone: the colors of the slide. shape: the letter in its background.
  */
-const template = {
-  summary: 'The name, a screenshot, and one line about the project go here.',
-  role: null,
-  year: null,
-  url: null,
-  image: null,
-  template: true,
-}
-
 export const moreWork = [
-  { ...template, id: 'web-app', name: 'Web app', surface: '#FF5722', ink: '#212121', tone: 'light', shape: 'K' },
-  { ...template, id: 'mobile-app', name: 'Mobile app', surface: '#FFCC80', ink: '#212121', tone: 'light', shape: 'A' },
-  { ...template, id: 'design-system', name: 'Design system', surface: '#33271F', ink: '#FFF4EA', tone: 'dark', shape: 'S' },
-  { ...template, id: 'ui-ux', name: 'UI/UX design', surface: '#FF9800', ink: '#212121', tone: 'light', shape: 'A' },
-  { ...template, id: 'logo', name: 'Logo', surface: '#BDBDBD', ink: '#212121', tone: 'light', shape: 'K' },
-  { ...template, id: 'website', name: 'Website', surface: '#FFF4EA', ink: '#212121', tone: 'light', shape: 'S' },
+  {
+    id: 'vinyltab',
+    name: 'VinylTab: Music',
+    summary: 'A point of sale for shops that sell music gear.',
+    made: 'Web app in React',
+    surface: '#FF5722',
+    ink: '#212121',
+    tone: 'light',
+    shape: 'K',
+  },
+  {
+    id: 'akvascan',
+    name: 'AkvaScan',
+    summary: 'Student attendance, taken by scanning a QR code.',
+    made: 'Mobile and web app in Flutter and Laravel',
+    surface: '#FFCC80',
+    ink: '#212121',
+    tone: 'light',
+    shape: 'A',
+  },
+  {
+    id: 'bjb-iris',
+    name: 'BJB IRIS',
+    summary: 'Monitors and manages every role at BJB, including its subsidiaries.',
+    made: 'Internal company system',
+    surface: '#33271F',
+    ink: '#FFF4EA',
+    tone: 'dark',
+    shape: 'S',
+  },
+  {
+    id: 'toonpath',
+    name: 'Toonpath',
+    summary: 'A learning app that turns general knowledge into a game.',
+    made: 'UI/UX design for mobile',
+    surface: '#FF9800',
+    ink: '#212121',
+    tone: 'light',
+    shape: 'A',
+  },
+  {
+    id: 'logos',
+    name: 'Logo design',
+    summary: 'Marks for brands, drawn as vectors.',
+    made: 'Adobe Illustrator',
+    surface: '#BDBDBD',
+    ink: '#212121',
+    tone: 'light',
+    shape: 'K',
+  },
+  {
+    id: 'motion',
+    name: 'Motion for social media',
+    summary: 'Animations for product marketing, followed by 27,000+ people on TikTok and 7,000 on Instagram.',
+    made: 'Remotion and AI',
+    surface: '#FFF4EA',
+    ink: '#212121',
+    tone: 'light',
+    shape: 'S',
+  },
 ]
 
 export const findProject = (slug) => projects.find((project) => project.slug === slug)

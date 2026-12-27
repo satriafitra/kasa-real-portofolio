@@ -38,7 +38,7 @@ export function MoreWork() {
           Two down, <span className="type-voice">more to flip through.</span>
         </RevealHeading>
         <p className="type-body col-span-12 text-muted lg:col-span-4 lg:col-start-9">
-          Web and mobile apps, design systems, and logos, one slide at a time.
+          Web and mobile apps, app design, logos, and motion, one slide at a time.
         </p>
       </div>
 
