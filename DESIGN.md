@@ -14,7 +14,7 @@ Dials: ENERGY 3 / RHYTHM 3 / MOTION 3.
 | Slanted buttons | Same slope as the legs of the A. |
 | Portrait on the right, cropped by the screen edge | The photo is a selfie, so the arm leaves through the edge of the page instead of ending in the air. |
 | Monitor zoom | The main moment. Everything around it moves less. |
-| Cat on the A | It fills the space above the photo and rewards a second look. It climbs once, sleeps, and only moves again when someone wakes it. |
+| Pixel cat on the A | It fills the space above the photo and rewards a second look. It climbs once, sleeps, and only moves again when someone wakes it. It moves in whole pixels, frame by frame, so it reads as a game character and not as an icon. |
 | Beat maker | A reason to stay, and it belongs here: the four letters are the instruments, and Kasatune is a music project. Silent until someone presses a button. |
 | Tools shown with where they are used | A row of logos proves nothing. Each name points at something the visitor can see on this site. |
 

@@ -15,10 +15,10 @@ export function Cat() {
 
   return (
     <div ref={route} className="pointer-events-none absolute inset-0">
-      <div className="absolute bottom-0 left-0 w-[14.5%] min-w-15 -translate-x-1/2 translate-y-[4%]">
+      <div className="absolute bottom-0 left-0 w-[15%] min-w-15 -translate-x-1/2">
         <div ref={cat} data-pose={pose} className="cat">
           {still ? (
-            <CatDrawing asleep />
+            <CatDrawing pose="sleep" />
           ) : (
             <button
               type="button"
@@ -27,7 +27,7 @@ export function Cat() {
               aria-label={asleep ? 'Wake the cat' : 'The cat is climbing the letter A'}
               className={cn('pointer-events-auto block w-full', !asleep && 'cursor-default!')}
             >
-              <CatDrawing asleep={asleep} />
+              <CatDrawing pose={pose} />
             </button>
           )}
         </div>

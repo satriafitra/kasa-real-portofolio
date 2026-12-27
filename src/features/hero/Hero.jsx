@@ -80,7 +80,7 @@ export function Hero() {
       <div className="relative -mr-(--gutter) mt-28 [clip-path:inset(-100vh_-100vw_0)] ml-auto w-[min(62vw,20rem)] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[min(30vw,max(48svh,19rem))]">
         <div
           data-drift="70"
-          className="absolute bottom-[-3%] left-[-63%] aspect-[903/688] w-[210%] lg:left-[-73%] lg:w-[230%]"
+          className="absolute bottom-[-3%] left-[-63%] aspect-[903/688] w-[210%] lg:left-[-70%] lg:w-[224%]"
         >
           <Letter name="A" flow className="inset-0" />
           <Cat />
