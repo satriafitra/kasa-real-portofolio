@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import './tokens.css';
+
+/* Arial with Archivo's vertical metrics, so text doesn't jump when the font lands. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  ascent-override: 87.8%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: 'Archivo Variable', 'Archivo Fallback', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    font-synthesis: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* The open menu is a modal dialog; keep the page behind it still. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  [id] {
+    scroll-margin-top: var(--header-height);
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  main:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: #ffcc80;
+    color: #212121;
+  }
+}
+
+@utility wrap {
+  padding-inline: var(--gutter);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+@utility type-wordmark {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+@utility type-display {
+  font-stretch: 115%;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@utility type-body {
+  max-width: 65ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@utility type-data {
+  font-stretch: 88%;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* Text that spans its container edge to edge. The constants are measured from
+   Archivo at wdth 125 / wght 800 for "KASA", so the first paint is already right;
+   useFitText then sets --fit-size and --fit-left from a real measurement. */
+.fit {
+  container-type: inline-size;
+}
+
+.fit > * {
+  display: block;
+  width: max-content;
+  font-size: var(--fit-size, calc(100cqi / 3.524));
+  margin-left: calc(var(--fit-left, 0.085) * -1em);
+}
