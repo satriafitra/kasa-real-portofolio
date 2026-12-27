@@ -23,7 +23,8 @@ async function convert(input, name) {
   for (const w of widths) {
     if ((await modified(`${base}-${w}.webp`)) > changed) continue
     const resized = sharp(input).resize(w)
-    await resized.clone().avif({ quality: 60 }).toFile(`${base}-${w}.avif`)
+    // The default effort takes about seven times as long for nearly the same size, on every deploy.
+    await resized.clone().avif({ quality: 60, effort: 2 }).toFile(`${base}-${w}.avif`)
     await resized.clone().webp({ quality: 82 }).toFile(`${base}-${w}.webp`)
   }
   return [name, { width, height, widths }]
