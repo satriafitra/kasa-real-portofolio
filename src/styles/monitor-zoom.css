@@ -1,40 +1,95 @@
-/* The monitor at rest. This is also the reduced-motion layout: the stand sits on
-   the edge where the project's own surface begins. */
+/* At rest the monitor stands on the edge where the project's own surface begins.
+   This is the whole layout for visitors who prefer reduced motion. */
+.mz {
+  --mz-bezel: 0.75rem;
+  --mz-radius: 0.5rem;
+  --mz-stand-width: clamp(7rem, 16vmax, 14rem);
+  --mz-stand-height: clamp(4rem, 8vmax, 7rem);
+}
+
+.mz-caption {
+  padding-top: 14svh;
+}
+
 .mz-rig {
   position: relative;
   width: min(80vw, 1100px);
   aspect-ratio: 16 / 9;
-  margin: 4rem auto 0;
-  padding: 0;
+  margin: 4rem auto calc(var(--mz-bezel) + var(--mz-stand-height));
 }
 
 .mz-bezel {
   position: absolute;
-  inset: -0.75rem;
-  border-radius: 1.25rem;
+  inset: calc(var(--mz-bezel) * -1);
+  border-radius: calc(var(--mz-bezel) + var(--mz-radius));
   background: #111;
   box-shadow: 0 0 0 1px #3a3a3a;
+}
+
+.mz-stand {
+  position: absolute;
+  top: calc(100% + var(--mz-bezel));
+  left: 50%;
+  width: var(--mz-stand-width);
+  height: var(--mz-stand-height);
+  translate: -50% 0;
+  background: linear-gradient(#0c0c0c, #3a3a3a);
+  clip-path: polygon(22% 0, 78% 0, 84% 90%, 100% 90%, 100% 100%, 0 100%, 0 90%, 16% 90%);
 }
 
 .mz-screen {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  border-radius: 0.5rem;
+  clip-path: inset(0 round var(--mz-radius));
 }
 
-.mz-stand {
-  position: relative;
-  width: clamp(7rem, 16vmax, 14rem);
-  height: clamp(4rem, 8vmax, 7rem);
-  margin: 0.75rem auto 0;
-  background: linear-gradient(#0c0c0c, #3a3a3a);
-  clip-path: polygon(22% 0, 78% 0, 84% 90%, 100% 90%, 100% 100%, 0 100%, 0 90%, 16% 90%);
+/* Fades the bottom of the screenshot into the project's surface as the screen scrolls
+   away, so the page continues below it without a visible edge. */
+.mz-blend {
+  position: absolute;
+  inset: 75% 0 0;
+  background: linear-gradient(transparent, var(--bg));
+  opacity: 0;
 }
 
 @media (orientation: portrait) {
   .mz-rig {
     width: min(62vw, 24rem);
     aspect-ratio: 1170 / 2532;
+  }
+}
+
+/* With motion, the rig is exactly one viewport large and starts scaled DOWN, so the
+   screenshot is sharp when it fills the page. MonitorZoom.jsx sets the exact start. */
+@media (prefers-reduced-motion: no-preference) {
+  .mz {
+    --mz-bezel: 1.6vmax;
+    --mz-radius: 1.2vmax;
+    --mz-stand-width: 16vmax;
+    --mz-stand-height: 9vmax;
+    height: calc(220svh + 100lvh);
+  }
+
+  /* lvh: on phones the screen still covers the page after the address bar hides. */
+  .mz-stage {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    overflow: clip;
+  }
+
+  .mz-caption {
+    position: absolute;
+    inset: 0 0 auto;
+    padding-top: max(12svh, calc(var(--header-height) + 1rem));
+  }
+
+  .mz-rig {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    transform: translateY(12%) scale(0.5);
   }
 }

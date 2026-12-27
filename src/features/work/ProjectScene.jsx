@@ -3,13 +3,13 @@ import { MonitorZoom } from './MonitorZoom'
 import { ProjectDetails } from './ProjectDetails'
 
 /** One project on the home page: the monitor, then its details in the project's colors. */
-export function ProjectScene({ project }) {
+export function ProjectScene({ project, priority }) {
   const titleId = `${project.slug}-title`
   const scene = sceneProps(project)
 
   return (
     <section aria-labelledby={titleId}>
-      <MonitorZoom project={project}>
+      <MonitorZoom project={project} priority={priority}>
         <div className="grid-12 items-end gap-y-4">
           <h2 id={titleId} className="type-display col-span-12 md:col-span-6">
             {project.name}

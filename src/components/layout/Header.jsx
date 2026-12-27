@@ -10,14 +10,18 @@ import { MobileMenu } from './MobileMenu'
 
 export function Header() {
   const { pathname } = useLocation()
-  const { scene, section, pastWordmark } = useSectionTracking(pathname)
+  const { scene, section, covered, pastWordmark } = useSectionTracking(pathname)
   const colors = scene === 'contact' ? contactScene : findProject(scene)
   const active = pathname.startsWith('/work/') ? 'work' : section
 
   return (
     <header
       {...(colors && sceneProps(colors))}
-      className="wrap fixed inset-x-0 top-0 z-40 flex h-(--header-height) items-center justify-between bg-bg text-text transition-colors duration-200"
+      className={cn(
+        'wrap fixed inset-x-0 top-0 z-40 flex h-(--header-height) items-center justify-between bg-bg text-text transition-[color,background-color,translate] duration-250',
+        // Keyboard focus always brings it back.
+        covered && 'not-focus-within:-translate-y-full',
+      )}
     >
       <Link
         to="/"

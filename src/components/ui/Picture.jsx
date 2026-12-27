@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn'
 
 function Placeholder({ image, className }) {
   return (
-    <span className={cn('type-data items-end p-[1em] text-muted', className)}>
+    <span className={cn('type-data items-center justify-center p-[1em] text-center text-muted', className)}>
       <span>
         <span className="block [overflow-wrap:anywhere] text-text">{image.file}</span>
         {image.width} × {image.height}

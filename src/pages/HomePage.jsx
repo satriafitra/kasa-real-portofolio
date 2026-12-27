@@ -15,9 +15,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <div id="work" data-section="work">
-        {projects.map((project) => (
-          <ProjectScene key={project.slug} project={project} />
+      <div id="work" data-section="work" className="scroll-mt-0">
+        {projects.map((project, index) => (
+          <ProjectScene key={project.slug} project={project} priority={index === 0} />
         ))}
         <MoreWork />
       </div>
