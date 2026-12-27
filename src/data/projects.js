@@ -89,8 +89,8 @@ export const projects = [
         alt: 'The QRSAR map page: search and rescue operations across Indonesia, with a button for map layers',
         size: DESKTOP,
       }),
-      // TODO(kasa): add mobile.png and detail-layers.png. They stay hidden until then.
-      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone', caption: 'On a phone', size: MOBILE }),
+      // TODO(kasa): add detail-layers.png. It stays hidden until then.
+      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone: the operations map, with an introduction to the service below it', caption: 'On a phone', size: MOBILE }),
       details: [
         projectImage('qrsar/detail-home.png', {
           alt: 'The public home page of QRSAR, with a photo of a rescue team on a boat and an introduction to the service',

@@ -1,10 +1,18 @@
 /* At rest the monitor stands on the edge where the project's own surface begins.
    This is the whole layout for visitors who prefer reduced motion. */
 .mz {
-  --mz-bezel: 0.75rem;
-  --mz-radius: 0.5rem;
-  --mz-stand-width: clamp(7rem, 16vmax, 14rem);
-  --mz-stand-height: clamp(4rem, 8vmax, 7rem);
+  --bezel: 0.75rem;
+  --radius: 0.5rem;
+  --depth: 1.75rem;
+  --stand-width: clamp(9rem, 22vmax, 19rem);
+  --stand-height: clamp(4rem, 8vmax, 7rem);
+}
+
+.mz[data-kind='phone'] {
+  --bezel: 0.6rem;
+  --radius: 1.75rem;
+  --depth: 1.25rem;
+  --stand-height: 2rem;
 }
 
 .mz-caption {
@@ -15,32 +23,18 @@
   position: relative;
   width: min(80vw, 1100px);
   aspect-ratio: 16 / 9;
-  margin: 4rem auto calc(var(--mz-bezel) + var(--mz-stand-height));
-}
-
-.mz-bezel {
-  position: absolute;
-  inset: calc(var(--mz-bezel) * -1);
-  border-radius: calc(var(--mz-bezel) + var(--mz-radius));
-  background: #111;
-  box-shadow: 0 0 0 1px #3a3a3a;
-}
-
-.mz-stand {
-  position: absolute;
-  top: calc(100% + var(--mz-bezel));
-  left: 50%;
-  width: var(--mz-stand-width);
-  height: var(--mz-stand-height);
-  translate: -50% 0;
-  background: linear-gradient(#0c0c0c, #3a3a3a);
-  clip-path: polygon(22% 0, 78% 0, 84% 90%, 100% 90%, 100% 100%, 0 100%, 0 90%, 16% 90%);
+  margin: 4rem auto calc(var(--bezel) + var(--stand-height));
 }
 
 .mz-screen {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 round var(--mz-radius));
+  clip-path: inset(0 round var(--radius));
+}
+
+/* Without motion, the device stays half turned. */
+.mz .device-turn {
+  transform: rotateX(3deg) rotateY(-14deg);
 }
 
 .mz-stage {
@@ -82,11 +76,19 @@
    screenshot is sharp when it fills the page. MonitorZoom.jsx sets the exact start. */
 @media (prefers-reduced-motion: no-preference) {
   .mz {
-    --mz-bezel: 1.6vmax;
-    --mz-radius: 1.2vmax;
-    --mz-stand-width: 16vmax;
-    --mz-stand-height: 9vmax;
+    --bezel: 1.5vmax;
+    --radius: 1.2vmax;
+    --depth: 3.2vmax;
+    --perspective: 200vmax;
+    --stand-width: 24vmax;
+    --stand-height: 9vmax;
     height: calc(220svh + 100lvh);
+  }
+
+  .mz[data-kind='phone'] {
+    --bezel: 1.5vmax;
+    --radius: 3.6vmax;
+    --depth: 4vmax;
   }
 
   /* lvh: on phones the screen still covers the page after the address bar hides. */

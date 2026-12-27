@@ -1,10 +1,14 @@
+import { TurningDevice } from '@/components/device/TurningDevice'
 import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { ProjectLinks } from './ProjectLinks'
 
-/** The phone screenshot stands beside a tall list. */
+/** The phone stands beside a tall list. */
 function PortraitDetails({ project }) {
   const { desktop, mobile } = project.images
+  // Portrait screens already showed the phone in the zoom, so they get the monitor here.
+  const portrait = useMediaQuery('(orientation: portrait)')
   return (
     <div className="grid-12 gap-y-16">
       <div className="col-span-12 md:col-span-7">
@@ -20,10 +24,14 @@ function PortraitDetails({ project }) {
         </ul>
         <ProjectLinks project={project} className="mt-16" />
       </div>
-      {/* Portrait screens already showed the phone version in the monitor. */}
-      <RevealImage className="order-first col-span-12 md:order-none md:col-span-4 md:col-start-9">
-        <Picture image={mobile} portrait={desktop} sizes="(orientation: portrait) 100vw, 33vw" />
-      </RevealImage>
+      <div className="order-first col-span-12 md:order-none md:col-span-4 md:col-start-9">
+        <TurningDevice
+          kind={portrait ? 'monitor' : 'phone'}
+          image={portrait ? desktop : mobile}
+          sizes="(orientation: portrait) 100vw, 33vw"
+          className="md:sticky md:top-24"
+        />
+      </div>
     </div>
   )
 }

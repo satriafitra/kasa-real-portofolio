@@ -1,3 +1,4 @@
+import { TurningDevice } from '@/components/device/TurningDevice'
 import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
 
@@ -63,9 +64,13 @@ export function Gallery({ project }) {
         const span = phone ? phoneSpans[first ? 'beside' : 'alone'] : wideSpans[image === first ? 0 : 1]
         return (
           <figure key={image.file} className={span}>
-            <RevealImage from={wipes[index % wipes.length]}>
-              <Picture image={image} sizes={phone ? '(min-width: 48rem) 33vw, 66vw' : '(min-width: 48rem) 75vw, 100vw'} />
-            </RevealImage>
+            {phone ? (
+              <TurningDevice kind="phone" image={image} sizes="(min-width: 48rem) 33vw, 66vw" />
+            ) : (
+              <RevealImage from={wipes[index % wipes.length]}>
+                <Picture image={image} sizes="(min-width: 48rem) 75vw, 100vw" />
+              </RevealImage>
+            )}
             <figcaption className="type-data mt-3 text-muted">{image.caption}</figcaption>
           </figure>
         )

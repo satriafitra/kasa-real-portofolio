@@ -39,7 +39,7 @@ for (const path of pages) {
 }
 
 for (const slug of projects) {
-  test(`the ${slug} monitor fills the viewport at the end of its zoom`, async ({ page }) => {
+  test(`the ${slug} device turns to face the reader and fills the viewport at the end of its zoom`, async ({ page }) => {
     await page.goto('/')
     const zoom = page.locator(`[data-zoom="${slug}"]`)
     const screen = zoom.locator('.mz-screen')
@@ -54,6 +54,9 @@ for (const slug of projects) {
 
     await scrollToEdge('start')
     await expect.poll(async () => (await screen.boundingBox()).width).toBeLessThan(width * 0.75)
+    // A turned element has a 3D matrix; facing forward, it is flat again.
+    const turned = () => screen.evaluate((element) => Math.abs(new DOMMatrix(getComputedStyle(element).transform).m13) > 0.1)
+    await expect.poll(turned).toBe(true)
 
     await scrollToEdge('end')
     // The page scrolls in whole pixels, so an edge can be off by less than one.
@@ -63,6 +66,7 @@ for (const slug of projects) {
         return Math.max(Math.abs(box.x), Math.abs(box.y), Math.abs(box.width - width), Math.abs(box.height - height))
       })
       .toBeLessThan(1)
+    await expect.poll(turned).toBe(false)
   })
 }
 
