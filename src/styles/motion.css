@@ -2,7 +2,7 @@
    drifting over them. Both are transforms on oversized layers, clipped by the parent.
    Every stop keeps #212121 text above 4.5:1. */
 .flow {
-  --band: 90cqmax;
+  --band: 92cqmax;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -17,9 +17,12 @@
 }
 
 /* The bands repeat every --band along 115deg. Sliding by band / sin(115deg) lines them
-   up again, so the loop has no visible start. */
+   up again, so the loop has no visible start. The layer is twice that distance wide and
+   moves by half of itself: container units inside keyframes don't measure this element. */
 .flow::before {
-  inset: 0 0 0 calc(var(--band) / -0.906);
+  inset-block: 0;
+  left: calc(var(--band) / -0.906);
+  width: calc(var(--band) / 0.453);
   background: repeating-linear-gradient(
     115deg,
     #ff5722 0,
@@ -44,7 +47,7 @@
 
 @keyframes flow-slide {
   to {
-    transform: translateX(calc(var(--band) / 0.906));
+    transform: translateX(50%);
   }
 }
 

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { MotionToggle } from '@/components/ui/MotionToggle'
 import { TextLink } from '@/components/ui/TextLink'
 import { profile } from '@/data/profile'
+import { Cat } from './cat/Cat'
 import { Portrait } from './Portrait'
 import { useHeroMotion } from './useHeroMotion'
 
@@ -76,8 +77,14 @@ export function Hero() {
       />
       <Intro />
       {/* The letter is placed relative to the photo, so the head stays inside it at any size. */}
-      <div className="relative -mr-(--gutter) mt-10 [clip-path:inset(-100vh_-100vw_0)] ml-auto w-[min(62vw,20rem)] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[min(30vw,max(48svh,19rem))]">
-        <Letter name="A" flow data-drift="70" className="bottom-[-3%] left-[-54%] w-[192%]" />
+      <div className="relative -mr-(--gutter) mt-28 [clip-path:inset(-100vh_-100vw_0)] ml-auto w-[min(62vw,20rem)] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[min(30vw,max(48svh,19rem))]">
+        <div
+          data-drift="70"
+          className="absolute bottom-[-3%] left-[-63%] aspect-[903/688] w-[210%] lg:left-[-73%] lg:w-[230%]"
+        >
+          <Letter name="A" flow className="inset-0" />
+          <Cat />
+        </div>
         <Portrait className="relative block" />
       </div>
       <MotionToggle className="absolute right-6 bottom-6 max-lg:static max-lg:-mt-15 max-lg:mb-4" />

@@ -126,6 +126,16 @@ test('the beat maker plays, changes, and stops', async ({ page }) => {
   await expect(maker.getByRole('button', { name: 'Play the beat' })).toBeAttached()
 })
 
+test('the cat climbs the A, sleeps, and can be woken', async ({ page }) => {
+  await page.goto('/')
+  const asleep = page.getByRole('button', { name: 'Wake the cat' })
+  const awake = page.getByRole('button', { name: /The cat is climbing/ })
+  await expect(awake).toBeAttached()
+  await expect(asleep).toBeAttached({ timeout: 18_000 })
+  await asleep.click()
+  await expect(awake).toBeAttached()
+})
+
 test('Home in the menu goes back to the top', async ({ page }) => {
   await page.goto('/#about')
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
