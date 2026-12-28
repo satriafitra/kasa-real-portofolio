@@ -32,4 +32,4 @@ Personal details are in `src/data/profile.js`. The hero photo is `src/assets/pro
 
 ## Deploy
 
-Import the repository in Vercel; the Vite preset works as is, and `vercel.json` handles direct links such as `/work/kasatune`. The site is live at [bykasa.vercel.app](https://bykasa.vercel.app), and every push to `main` updates it. That address is set in `vite.config.js` for social previews; change it there, or set `SITE_URL` in Vercel, when moving to another domain.
+Import the repository in Vercel; the Vite preset works as is, and `vercel.json` handles direct links such as `/work/kasatune`. The site is live at [kasatria.my.id](https://kasatria.my.id) (also at `bykasa.vercel.app`), and every push to `main` updates it. That address is set in `vite.config.js` for social previews; change it there, or set `SITE_URL` in Vercel, when moving to another domain.

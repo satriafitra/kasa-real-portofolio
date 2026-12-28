@@ -5,9 +5,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 
-// Crawlers need absolute URLs for Open Graph. The site has more than one address on
-// Vercel, so the main one is named here; SITE_URL overrides it.
-const siteUrl = (process.env.SITE_URL ?? 'https://bykasa.vercel.app').replace(/\/$/, '')
+// Crawlers need absolute URLs for Open Graph. The site has more than one address, so the
+// main one is named here; SITE_URL overrides it.
+const siteUrl = (process.env.SITE_URL ?? 'https://kasatria.my.id').replace(/\/$/, '')
 
 const htmlSiteUrl = {
   name: 'html-site-url',
