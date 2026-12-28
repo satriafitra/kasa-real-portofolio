@@ -3,9 +3,9 @@ import { vinyltab } from './vinyltab'
 
 /** What search engines show for each page. The build also writes these into its HTML. */
 export const homeMeta = {
-  title: 'Satria Fitra (KASA), frontend developer and UI/UX designer',
+  title: 'Satria Fitra Alamsyah (KASA), frontend developer and UI/UX designer',
   description:
-    'Portfolio of Satria Fitra Alamsyah, known as KASA: a frontend developer and UI/UX designer in Cianjur, Indonesia, with work in React, Flutter, Go, Java, and Laravel.',
+    'Portfolio of Satria Fitra Alamsyah, known as KASA: a frontend developer and UI/UX designer in Cianjur, Indonesia, who also makes animations as Kasatoons.',
 }
 
 export const projectMeta = {

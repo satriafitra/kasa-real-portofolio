@@ -42,7 +42,7 @@ function describePages({ profile, about, skills, homeMeta, projectMeta, projectP
         '@type': 'Person',
         ...person,
         name: profile.name,
-        alternateName: [profile.fullName, profile.brand],
+        alternateName: [profile.fullName, profile.brand, profile.channel],
         url: home,
         image: `${siteUrl}/og-image.png`,
         jobTitle: profile.role,
@@ -54,7 +54,7 @@ function describePages({ profile, about, skills, homeMeta, projectMeta, projectP
       },
     ],
     body: [
-      `<h1>${esc(`${profile.name} (${profile.brand}), ${profile.role}`)}</h1>`,
+      `<h1>${esc(`${profile.fullName} (${profile.brand}), ${profile.role}`)}</h1>`,
       p(profile.intro),
       '<h2>Projects</h2>',
       list(projectPages.map(({ slug, name, summary }) => `${link(`/work/${slug}`, name)}: ${esc(summary)}`)),

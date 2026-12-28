@@ -5,6 +5,7 @@ export const profile = {
   name: 'Satria Fitra',
   fullName: 'Satria Fitra Alamsyah',
   brand: 'KASA',
+  channel: 'Kasatoons', // TODO(kasa): add its TikTok, Instagram, or YouTube address to `social`.
   role: 'Frontend developer and UI/UX designer',
   intro:
     'I design the screens and write the code behind them, for web and mobile. My recent work goes from a music player to a search and rescue map.',
@@ -31,6 +32,7 @@ export const about = {
   // TODO(kasa): add your dates and projects at Asqi, and check that these paragraphs describe how you really work.
   paragraphs: [
     'I’m Satria Fitra Alamsyah, a UI/UX designer and frontend developer from Cianjur, West Java. I like handling both halves of a product: how a screen looks, and how it behaves once someone starts clicking.',
+    'KASA is the name I work under. Kasatoons is me too: it’s the channel where I post my animations.',
     'I have worked for a year as a fullstack developer at PT Asqi Digital Innovation, a software company, and I lean toward the frontend. I have also taken fullstack projects from the screen to the server, with React in front and Go, Java, or Laravel behind it.',
     'I think in design systems. Type, color, spacing, and components get their rules first, so the tenth screen is as consistent as the first one.',
   ],
