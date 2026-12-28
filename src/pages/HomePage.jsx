@@ -1,4 +1,5 @@
 import { projects } from '@/data/projects'
+import { homeMeta } from '@/data/seo'
 import { About } from '@/features/about/About'
 import { ServiceStrip } from '@/features/about/ServiceStrip'
 import { Contact } from '@/features/contact/Contact'
@@ -10,10 +11,7 @@ import { Stack } from '@/features/stack/Stack'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export function HomePage() {
-  usePageMeta(
-    'KASA | Satria Fitra, frontend developer',
-    'Satria Fitra (KASA) is a frontend developer and UI/UX designer in Cianjur, Indonesia, working on web and mobile apps.',
-  )
+  usePageMeta(homeMeta)
 
   return (
     <>

@@ -6,6 +6,7 @@ import { RevealHeading } from '@/components/motion/RevealHeading'
 import { Picture } from '@/components/ui/Picture'
 import { TextLink } from '@/components/ui/TextLink'
 import { findProject, nextProject } from '@/data/projects'
+import { projectMeta } from '@/data/seo'
 import { Chapter, Facts, Gallery, Points, Screenshot } from '@/features/work/CaseStudy'
 import { LiveLink } from '@/features/work/ProjectLinks'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -19,7 +20,7 @@ export function ProjectPage() {
 
 function Project({ project }) {
   const next = nextProject(project.slug)
-  usePageMeta(`${project.name} | KASA`, project.summary)
+  usePageMeta(projectMeta[project.slug])
 
   return (
     <>

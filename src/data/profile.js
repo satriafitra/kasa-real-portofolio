@@ -3,6 +3,7 @@ import { projectImage } from '@/lib/images'
 
 export const profile = {
   name: 'Satria Fitra',
+  fullName: 'Satria Fitra Alamsyah',
   brand: 'KASA',
   role: 'Frontend developer and UI/UX designer',
   intro:
@@ -29,7 +30,7 @@ export const about = {
   titleVoice: 'then I build it.',
   // TODO(kasa): add your dates and projects at Asqi, and check that these paragraphs describe how you really work.
   paragraphs: [
-    'I’m Satria, a UI/UX designer and frontend developer from Cianjur, West Java. I like handling both halves of a product: how a screen looks, and how it behaves once someone starts clicking.',
+    'I’m Satria Fitra Alamsyah, a UI/UX designer and frontend developer from Cianjur, West Java. I like handling both halves of a product: how a screen looks, and how it behaves once someone starts clicking.',
     'I have worked for a year as a fullstack developer at PT Asqi Digital Innovation, a software company, and I lean toward the frontend. I have also taken fullstack projects from the screen to the server, with React in front and Go, Java, or Laravel behind it.',
     'I think in design systems. Type, color, spacing, and components get their rules first, so the tenth screen is as consistent as the first one.',
   ],

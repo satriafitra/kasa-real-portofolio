@@ -38,6 +38,24 @@ for (const path of pages) {
   })
 }
 
+test('every page tells search engines what it is before any script runs', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(await (await request.get('/robots.txt')).text()).toContain('/sitemap.xml')
+
+  const titles = new Set()
+  for (const path of pages.filter((page) => page !== '/no-such-page')) {
+    const html = await (await request.get(path)).text()
+    const [, canonical] = html.match(/<link rel="canonical" href="([^"]+)"/)
+    expect(new URL(canonical).pathname).toBe(path)
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`)
+    expect(html.match(/<h1>/g)).toHaveLength(1)
+    const [, data] = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)
+    expect(JSON.parse(data)['@graph'].length).toBeGreaterThan(1)
+    titles.add(html.match(/<title>(.+?)<\/title>/)[1])
+  }
+  expect(titles.size).toBe(pages.length - 1)
+})
+
 for (const slug of projects) {
   test(`the ${slug} device turns to face the reader and fills the viewport at the end of its zoom`, async ({ page }) => {
     await page.goto('/')
@@ -195,7 +213,7 @@ test('a click on the VinylTab slide opens its page, a swipe does not', async ({ 
   await page.waitForTimeout(900)
   await page.mouse.click(x + width / 2, y + height / 2)
   await expect(page).toHaveURL('/work/vinyltab')
-  await expect(page).toHaveTitle('VinylTab: Music | KASA')
+  await expect(page).toHaveTitle(/^VinylTab, a music store cashier app/)
   await expect(page.getByRole('heading', { name: 'For the buyer' })).toBeAttached()
 
   await page.goBack()

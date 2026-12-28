@@ -4,14 +4,16 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
+import { staticPages } from './scripts/pages.mjs'
 
-// Crawlers need absolute URLs for Open Graph. The site has more than one address, so the
+// Search engines and link previews need absolute URLs. The site has more than one address, so the
 // main one is named here; SITE_URL overrides it.
 const siteUrl = (process.env.SITE_URL ?? 'https://kasatria.my.id').replace(/\/$/, '')
 
-const htmlSiteUrl = {
-  name: 'html-site-url',
-  transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl),
+const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) }
+const define = {
+  // The CV link shows up on its own once the file is added to public/.
+  __HAS_CV__: JSON.stringify(existsSync('public/cv-satria-fitra.pdf')),
 }
 
 export default defineConfig({
@@ -20,13 +22,8 @@ export default defineConfig({
     tailwindcss(),
     // Screenshots are already converted by scripts/images.mjs; this covers public/.
     ViteImageOptimizer({ test: /\.(png|jpe?g|svg)$/i, logStats: false }),
-    htmlSiteUrl,
+    staticPages({ siteUrl, alias, define }),
   ],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  define: {
-    // The CV link shows up on its own once the file is added to public/.
-    __HAS_CV__: JSON.stringify(existsSync('public/cv-satria-fitra.pdf')),
-  },
+  resolve: { alias },
+  define,
 })

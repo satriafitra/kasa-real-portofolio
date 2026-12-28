@@ -5,7 +5,7 @@ import { projects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export function NotFoundPage() {
-  usePageMeta('Page not found | KASA')
+  usePageMeta({ title: 'Page not found | KASA' })
 
   return (
     <section className="wrap relative isolate flex min-h-svh flex-col justify-end overflow-clip pt-(--header-height) pb-14 lg:pb-20">
