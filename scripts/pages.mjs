@@ -11,6 +11,7 @@ const p = (text) => (text ? `<p>${esc(text)}</p>` : '')
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`
 const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`
 const points = (title, items) => `<h2>${esc(title)}</h2>${list(items.map((item) => esc(`${item.title}. ${item.body}`)))}`
+const timeline = (title, items) => points(title, items.map((item) => ({ title: item.title, body: `${item.when}. ${item.body}` })))
 
 function head({ title, description, url, data }, siteUrl) {
   if (!url) return `<title>${esc(title)}</title>\n    <meta name="description" content="" />\n    <meta name="robots" content="noindex" />`
@@ -26,10 +27,27 @@ function head({ title, description, url, data }, siteUrl) {
   ].join('\n    ')
 }
 
-function describePages({ profile, about, skills, homeMeta, projectMeta, projectPages }, siteUrl) {
+function describePages({ profile, about, career, skills, homeMeta, aboutMeta, projectMeta, projectPages }, siteUrl) {
   const home = `${siteUrl}/`
   const person = { '@id': `${home}#person` }
   const contact = p(`Contact: ${profile.email}`) + list(profile.social.map(({ url, label }) => link(url, label)))
+
+  const personData = {
+    '@type': 'Person',
+    ...person,
+    name: profile.name,
+    alternateName: [profile.fullName, profile.brand, profile.channel],
+    url: home,
+    mainEntityOfPage: `${siteUrl}/about`,
+    image: `${siteUrl}/og-image.png`,
+    jobTitle: profile.role,
+    description: homeMeta.description,
+    email: `mailto:${profile.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Cianjur', addressRegion: 'West Java', addressCountry: 'ID' },
+    knowsAbout: [...skills.map(({ name }) => name), ...about.services],
+    knowsLanguage: ['id', 'su', 'en'],
+    sameAs: profile.social.map(({ url }) => url),
+  }
 
   const homePage = {
     ...homeMeta,
@@ -38,20 +56,7 @@ function describePages({ profile, about, skills, homeMeta, projectMeta, projectP
     data: [
       { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: profile.brand, alternateName: `${profile.name} (${profile.brand})`, publisher: person },
       { '@type': 'ProfilePage', '@id': `${home}#page`, url: home, name: homeMeta.title, mainEntity: person },
-      {
-        '@type': 'Person',
-        ...person,
-        name: profile.name,
-        alternateName: [profile.fullName, profile.brand, profile.channel],
-        url: home,
-        image: `${siteUrl}/og-image.png`,
-        jobTitle: profile.role,
-        description: homeMeta.description,
-        email: `mailto:${profile.email}`,
-        address: { '@type': 'PostalAddress', addressLocality: 'Cianjur', addressRegion: 'West Java', addressCountry: 'ID' },
-        knowsAbout: [...skills.map(({ name }) => name), ...about.services.map(({ title }) => title)],
-        sameAs: profile.social.map(({ url }) => url),
-      },
+      personData,
     ],
     body: [
       `<h1>${esc(`${profile.fullName} (${profile.brand}), ${profile.role}`)}</h1>`,
@@ -60,8 +65,37 @@ function describePages({ profile, about, skills, homeMeta, projectMeta, projectP
       list(projectPages.map(({ slug, name, summary }) => `${link(`/work/${slug}`, name)}: ${esc(summary)}`)),
       '<h2>About</h2>',
       ...about.paragraphs.map(p),
-      points('Services', about.services),
+      p(`${about.services.join(', ')}.`),
       p(`Works with ${skills.map(({ name }) => name).join(', ')}.`),
+      `<p>${link('/about', 'Read my full profile')}</p>`,
+      contact,
+    ],
+  }
+
+  const aboutPage = {
+    ...aboutMeta,
+    file: 'about.html',
+    url: `${siteUrl}/about`,
+    data: [
+      {
+        '@type': 'AboutPage',
+        url: `${siteUrl}/about`,
+        name: aboutMeta.title,
+        description: aboutMeta.description,
+        isPartOf: { '@id': `${home}#website` },
+        mainEntity: person,
+      },
+      personData,
+    ],
+    body: [
+      `<h1>${esc(profile.fullName)}</h1>`,
+      p(career.intro),
+      list(career.facts.map(({ label, value }) => esc(`${label}: ${value}`))),
+      timeline('Work', career.work),
+      '<h2>Projects</h2>',
+      list(career.projects.map(({ name, role, summary, to }) => `${link(to, name)}: ${esc(`${summary} ${role}.`)}`)),
+      points('Skills', career.skills),
+      timeline('Education', career.education),
       contact,
     ],
   }
@@ -107,7 +141,7 @@ function describePages({ profile, about, skills, homeMeta, projectMeta, projectP
   })
 
   const missing = { title: `Page not found | ${profile.brand}`, file: '404.html', body: ['<h1>There’s no page at this address.</h1>', `<p>${link('/', 'Go to the home page')}</p>`] }
-  return [homePage, ...projects, missing]
+  return [homePage, aboutPage, ...projects, missing]
 }
 
 const fill = (template, page, siteUrl) =>
@@ -118,7 +152,7 @@ const fill = (template, page, siteUrl) =>
 export function staticPages({ siteUrl, alias, define }) {
   const load = async () => {
     const inline = { configFile: false, logLevel: 'error', resolve: { alias }, define }
-    const files = ['profile', 'skills', 'seo'].map((name) => runnerImport(`/src/data/${name}.js`, inline))
+    const files = ['profile', 'career', 'skills', 'seo'].map((name) => runnerImport(`/src/data/${name}.js`, inline))
     const data = Object.assign({}, ...(await Promise.all(files)).map(({ module }) => module))
     return describePages(data, siteUrl)
   }

@@ -8,6 +8,12 @@ export const homeMeta = {
     'Portfolio of Satria Fitra Alamsyah, known as KASA: a frontend developer and UI/UX designer in Cianjur, Indonesia, who also makes animations as Kasatoons.',
 }
 
+export const aboutMeta = {
+  title: 'About Satria Fitra Alamsyah (KASA), developer and designer',
+  description:
+    'Satria Fitra Alamsyah, known as KASA, is a frontend developer and UI/UX designer from Cianjur. Work at PT Asqi Digital Innovation, projects, skills, and SMKN 1 Cianjur.',
+}
+
 export const projectMeta = {
   kasatune: {
     title: 'Kasatune, a web music player by Satria Fitra',

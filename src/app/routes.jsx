@@ -16,6 +16,10 @@ export const router = createBrowserRouter([
         path: 'work/:slug',
         lazy: async () => ({ Component: (await import('@/pages/ProjectPage')).ProjectPage }),
       },
+      {
+        path: 'about',
+        lazy: async () => ({ Component: (await import('@/pages/AboutPage')).AboutPage }),
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -29,18 +29,10 @@ export const profile = {
 export const about = {
   title: 'I design the screen,',
   titleVoice: 'then I build it.',
-  // TODO(kasa): add your dates and projects at Asqi, and check that these paragraphs describe how you really work.
+  // Short on purpose. The full profile is in career.js.
   paragraphs: [
-    'I’m Satria Fitra Alamsyah, a UI/UX designer and frontend developer from Cianjur, West Java. I like handling both halves of a product: how a screen looks, and how it behaves once someone starts clicking.',
-    'KASA is the name I work under. Kasatoons is me too: it’s the channel where I post my animations.',
-    'I have worked for a year as a fullstack developer at PT Asqi Digital Innovation, a software company, and I lean toward the frontend. I have also taken fullstack projects from the screen to the server, with React in front and Go, Java, or Laravel behind it.',
-    'I think in design systems. Type, color, spacing, and components get their rules first, so the tenth screen is as consistent as the first one.',
+    'I’m Satria Fitra Alamsyah, a frontend developer and UI/UX designer from Cianjur, West Java. I work as KASA, and I post animations as Kasatoons.',
+    'For a year I’ve been a fullstack developer at PT Asqi Digital Innovation, mostly on the frontend.',
   ],
-  services: [
-    { title: 'UI/UX design', body: 'Layouts, flows, and the states in between: empty, loading, and gone wrong.' },
-    { title: 'Web and mobile apps', body: 'Interfaces built in React and Flutter that follow the design on a phone and on a wide screen.' },
-    { title: 'Design systems', body: 'One set of colors, type, and components that a whole product can share.' },
-    { title: 'Logo design', body: 'Marks drawn as vectors in Adobe Illustrator.' },
-    { title: 'Motion content', body: 'Animations made with Remotion and AI, for product marketing and social media.' },
-  ],
+  services: ['UI/UX design', 'Web and mobile apps', 'Design systems', 'Logo design', 'Motion content'],
 }

@@ -26,23 +26,21 @@ export function About() {
               </p>
             ))}
           </div>
-          {profile.cv && (
-            <TextLink href={profile.cv} className="mt-4 font-semibold">
-              Download my CV (PDF)
-            </TextLink>
-          )}
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 font-semibold">
+            <TextLink to="/about">Read my full profile</TextLink>
+            {profile.cv && <TextLink href={profile.cv}>Download my CV (PDF)</TextLink>}
+          </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:mt-24">
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:mt-4">
           <h3 className="sr-only">What I do</h3>
-          <dl>
-            {about.services.map(({ title, body }) => (
-              <div key={title} className="border-t border-line py-5 last:border-b">
-                <dt className="type-heading">{title}</dt>
-                <dd className="type-body mt-1 text-muted">{body}</dd>
-              </div>
+          <ul>
+            {about.services.map((service) => (
+              <li key={service} className="type-heading border-t border-line py-4 last:border-b">
+                {service}
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </div>
 

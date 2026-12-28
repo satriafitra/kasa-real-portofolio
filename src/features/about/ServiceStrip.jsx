@@ -9,7 +9,7 @@ import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
  */
 export function ServiceStrip() {
   const root = useRef(null)
-  const words = about.services.map(({ title }) => title)
+  const words = about.services
 
   useGSAP(
     () => {
