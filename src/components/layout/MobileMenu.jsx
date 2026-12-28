@@ -1,7 +1,7 @@
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
-import { Wordmark } from '@/components/brand/Wordmark'
+import { BrandMark } from '@/components/brand/BrandMark'
 import { SocialLinks } from '@/components/ui/SocialLinks'
 import { navigation } from '@/data/navigation'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -42,7 +42,7 @@ export function MobileMenu({ active }) {
       >
         <div className="wrap flex min-h-full flex-col">
           <div className="flex h-(--header-height) shrink-0 items-center justify-between">
-            <Wordmark className="text-2xl" />
+            <BrandMark className="h-8" />
             <button type="button" aria-label="Close menu" onClick={close} className={`${iconButton} -mr-2.5`}>
               <XIcon size={24} aria-hidden="true" />
             </button>

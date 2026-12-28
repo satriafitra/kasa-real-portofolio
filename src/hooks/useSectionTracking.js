@@ -22,7 +22,8 @@ const fillsPage = (screen) => {
  * - section: the `data-section` the visitor is reading, for the active link
  * - covered: a project's screen fills the page, so the header steps aside until the
  *   visitor scrolls back up or leaves the screen
- * - pastWordmark: whether the large KASA has scrolled out of view
+ * - pastWordmark: whether the large KASA has become the logo in the header, or with
+ *   reduced motion, has scrolled out of view
  */
 export function useSectionTracking(pathname) {
   const [state, setState] = useState({
@@ -36,6 +37,7 @@ export function useSectionTracking(pathname) {
     let frame = 0
     let lastY = scrollY
     let goingDown = true
+    const still = matchMedia('(prefers-reduced-motion: reduce)')
 
     const read = () => {
       frame = 0
@@ -44,14 +46,14 @@ export function useSectionTracking(pathname) {
 
       const zoom = findSpanning('[data-zoom]', HEADER_HEIGHT / 2)
       const full = Boolean(zoom) && fillsPage(zoom.querySelector('.mz-screen'))
-      const wordmark = document.querySelector('[data-hero-wordmark]')
+      const wordmark = document.querySelector('[data-hero-wordmark]')?.getBoundingClientRect()
       const next = {
         scene: full
           ? zoom.dataset.zoom
           : (findSpanning('[data-scene]', HEADER_HEIGHT / 2)?.dataset.scene ?? null),
         section: findSpanning('[data-section]', innerHeight * 0.4)?.dataset.section ?? null,
         covered: full && goingDown,
-        pastWordmark: !wordmark || wordmark.getBoundingClientRect().bottom < HEADER_HEIGHT,
+        pastWordmark: !wordmark || (still.matches ? wordmark.bottom < HEADER_HEIGHT : wordmark.top < HEADER_HEIGHT / 8),
       }
       setState((prev) => (Object.keys(next).every((key) => prev[key] === next[key]) ? prev : next))
     }

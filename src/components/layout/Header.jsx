@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { Wordmark } from '@/components/brand/Wordmark'
+import { FlyingMark } from '@/components/brand/BrandMark'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { navigation } from '@/data/navigation'
 import { findProject } from '@/data/projects'
@@ -24,16 +24,11 @@ export function Header() {
         covered && 'not-focus-within:-translate-y-full',
       )}
     >
-      <Link
-        to="/"
-        aria-label="KASA, home"
-        className={cn(
-          'inline-flex min-h-11 items-center transition-[opacity,visibility] duration-200',
-          !pastWordmark && 'invisible opacity-0',
-        )}
-      >
-        <Wordmark className="text-2xl" />
-      </Link>
+      {/* The logo is not inside the link: it starts as the large KASA in the hero, which is no link. */}
+      <div className="relative">
+        <FlyingMark className={cn('h-8', !pastWordmark && 'opacity-0')} />
+        <Link to="/" aria-label="KASA, home" className={cn('absolute -inset-1.5', !pastWordmark && 'invisible')} />
+      </div>
 
       <div className="flex items-center gap-8">
         <nav aria-label="Main" className="hidden md:block">

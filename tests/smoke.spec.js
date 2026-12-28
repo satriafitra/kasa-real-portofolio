@@ -269,3 +269,25 @@ test('the footer leads to the projects, the sections, and back to the top', asyn
   await footer.getByRole('link', { name: 'Back to top' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(100)
 })
+
+test('the large KASA becomes the logo in the header, and turns back', async ({ page }) => {
+  await page.goto('/')
+  const wordmark = page.locator('[data-hero-wordmark] > span')
+  const logo = page.locator('[data-brand]')
+  const home = page.getByRole('banner').getByRole('link', { name: 'KASA, home' })
+  await expect(logo).toHaveCSS('opacity', '0')
+  await expect(home).toBeHidden()
+
+  await page.evaluate(() => scrollTo({ top: innerHeight / 2, behavior: 'instant' }))
+  await expect(home).toBeVisible()
+  await expect(logo).toHaveCSS('opacity', '1')
+
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(logo).toHaveCSS('opacity', '0')
+  await expect(wordmark).toHaveCSS('opacity', '1')
+
+  // Other pages have the finished logo from the start.
+  await page.goto('/about')
+  await expect(home).toBeVisible()
+  await expect(logo).toHaveCSS('opacity', '1')
+})
