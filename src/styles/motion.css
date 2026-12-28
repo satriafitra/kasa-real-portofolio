@@ -102,6 +102,53 @@ button:disabled > .btn-fill::after {
   --accent-end: #fff4ea;
 }
 
+/* The menu slides in from the right and out again, and its items follow one by one. */
+.drawer {
+  translate: 100% 0;
+  transition:
+    translate 420ms cubic-bezier(0.3, 0.8, 0.2, 1),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transition:
+    opacity 420ms,
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+
+.drawer[open] {
+  translate: 0 0;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+.drawer[open] .drawer-item {
+  transition:
+    translate 520ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(80ms + var(--order) * 45ms),
+    opacity 320ms calc(80ms + var(--order) * 45ms);
+}
+
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+
+  .drawer[open] .drawer-item {
+    translate: 3rem 0;
+    opacity: 0;
+  }
+}
+
 /* The pause button in the hero sets this. */
 [data-motion='paused'] .flow::before,
 [data-motion='paused'] .flow::after {
@@ -148,8 +195,10 @@ button:disabled > .btn-fill::after {
 
   *,
   ::before,
-  ::after {
+  ::after,
+  ::backdrop {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 

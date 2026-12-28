@@ -42,7 +42,7 @@ function Introduction() {
         {profile.email}
       </TextLink>
       <p className="type-data text-muted">
-        It’s {time} in Cianjur ({profile.timeZone.label})
+        It’s {time} in Indonesia ({profile.timeZone.label})
       </p>
     </div>
   )
@@ -68,7 +68,7 @@ export function Footer() {
         <p className="type-data text-muted">
           © {year} {profile.name} ({profile.brand}). {footer.colophon}
         </p>
-        <a href="#main" className="group inline-flex min-h-11 items-center gap-2 font-semibold">
+        <a href="#top" className="group inline-flex min-h-11 items-center gap-2 font-semibold">
           <span className="nav-line">Back to top</span>
           <ArrowUpIcon
             size={20}

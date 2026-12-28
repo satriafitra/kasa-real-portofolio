@@ -4,6 +4,7 @@ import { STEPS, tracks } from './pattern'
 import { playSound } from './sounds'
 
 const LOOKAHEAD = 0.12
+let stopOther // only one beat plays at a time: the beat maker, or a phone
 
 /**
  * Loops a beat. A timer books sounds slightly ahead on the audio clock, which keeps
@@ -19,6 +20,9 @@ export function useSequencer({ beat, tempo, onStep }) {
 
   useEffect(() => {
     if (!playing) return
+    const stop = () => setPlaying(false)
+    stopOther?.()
+    stopOther = stop
     const context = openAudio()
     const heard = []
     let step = 0
@@ -45,6 +49,7 @@ export function useSequencer({ beat, tempo, onStep }) {
     const timer = setInterval(book, 25)
     document.addEventListener('visibilitychange', stopWhenHidden)
     return () => {
+      if (stopOther === stop) stopOther = null
       clearInterval(timer)
       cancelAnimationFrame(frame)
       document.removeEventListener('visibilitychange', stopWhenHidden)

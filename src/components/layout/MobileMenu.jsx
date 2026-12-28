@@ -10,8 +10,8 @@ const iconButton =
   'grid size-11 place-items-center transition-colors duration-200 hover:text-accent-text active:text-muted'
 
 /**
- * Full-screen menu on a native modal dialog: the browser keeps focus inside,
- * closes it on Esc, and returns focus to the button.
+ * A menu that slides in from the right (.drawer in motion.css), on a native modal dialog:
+ * the browser keeps focus inside, closes it on Esc, and returns focus to the button.
  */
 export function MobileMenu({ active }) {
   const dialog = useRef(null)
@@ -38,7 +38,9 @@ export function MobileMenu({ active }) {
       <dialog
         ref={dialog}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-surface text-text"
+        // A press on the page beside the menu lands on the dialog itself.
+        onPointerUp={(event) => event.target === dialog.current && close()}
+        className="drawer m-0 ml-auto h-dvh max-h-none w-[min(22rem,86vw)] max-w-none overflow-x-clip overflow-y-auto bg-surface text-text"
       >
         <div className="wrap flex min-h-full flex-col">
           <div className="flex h-(--header-height) shrink-0 items-center justify-between">
@@ -49,8 +51,8 @@ export function MobileMenu({ active }) {
           </div>
           <nav aria-label="Menu" className="my-auto py-8">
             <ul>
-              {navigation.map((item) => (
-                <li key={item.section} className="border-b border-line">
+              {navigation.map((item, index) => (
+                <li key={item.section} className="drawer-item border-b border-line" style={{ '--order': index }}>
                   <Link
                     to={item.to}
                     onClick={close}
@@ -63,7 +65,9 @@ export function MobileMenu({ active }) {
               ))}
             </ul>
           </nav>
-          <SocialLinks className="pb-6" />
+          <div className="drawer-item pb-6" style={{ '--order': navigation.length }}>
+            <SocialLinks />
+          </div>
         </div>
       </dialog>
     </>

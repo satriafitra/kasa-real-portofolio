@@ -9,7 +9,7 @@ export const navigation = [
 ]
 
 export const footer = {
-  lead: 'Frontend developer and UI/UX designer in Cianjur, West Java.',
+  lead: 'Frontend developer and UI/UX designer in Indonesia.',
   body: 'I work on web and mobile apps, design systems, and logos.',
   pages: [
     ...navigation.map(({ label, to }) => ({ label, to })),

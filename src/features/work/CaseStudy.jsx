@@ -1,6 +1,7 @@
 import { TurningDevice } from '@/components/device/TurningDevice'
 import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
+import { phoneDemos } from './demo'
 
 export function Facts({ project }) {
   const facts = [
@@ -77,7 +78,12 @@ export function Gallery({ project }) {
         if (!phone) return <Screenshot key={image.file} image={image} from={wipes[index % wipes.length]} className={span} />
         return (
           <figure key={image.file} className={span}>
-            <TurningDevice kind="phone" image={image} sizes="(min-width: 48rem) 33vw, 66vw" />
+            <TurningDevice
+              kind="phone"
+              image={image}
+              demo={phoneDemos[project.slug]}
+              sizes="(min-width: 48rem) 33vw, 66vw"
+            />
             <figcaption className="type-data mt-3 text-muted">{image.caption}</figcaption>
           </figure>
         )

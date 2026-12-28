@@ -43,7 +43,7 @@ function describePages({ profile, about, career, skills, homeMeta, aboutMeta, pr
     jobTitle: profile.role,
     description: homeMeta.description,
     email: `mailto:${profile.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Cianjur', addressRegion: 'West Java', addressCountry: 'ID' },
+    address: { '@type': 'PostalAddress', addressCountry: 'ID' },
     knowsAbout: [...skills.map(({ name }) => name), ...about.services],
     knowsLanguage: ['id', 'su', 'en'],
     sameAs: profile.social.map(({ url }) => url),

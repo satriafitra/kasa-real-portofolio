@@ -8,9 +8,10 @@ export const tracks = [
   { letter: 'A', sound: 'hat', label: 'Hi-hat', odds: [0.9, 0.5, 0.9, 0.5, 0.9, 0.5, 0.9, 0.6] },
 ]
 
-const parse = (row) => [...row].map((step) => step === 'x')
+/** Reads a beat written as four rows such as 'x--xx---'. */
+export const parseBeat = (rows) => rows.map((row) => [...row].map((step) => step === 'x'))
 
-export const firstBeat = ['x--xx---', 'x--x-xx-', '--x---x-', 'x-xxx-xx'].map(parse)
+export const firstBeat = parseBeat(['x--xx---', 'x--x-xx-', '--x---x-', 'x-xxx-xx'])
 export const emptyBeat = tracks.map(() => Array(STEPS).fill(false))
 
 export const isEmpty = (beat) => beat.every((row) => !row.includes(true))

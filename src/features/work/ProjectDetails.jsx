@@ -2,6 +2,7 @@ import { TurningDevice } from '@/components/device/TurningDevice'
 import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { phoneDemos } from './demo'
 import { ProjectLinks } from './ProjectLinks'
 
 /** The phone stands beside a tall list. */
@@ -28,6 +29,7 @@ function PortraitDetails({ project }) {
         <TurningDevice
           kind={portrait ? 'monitor' : 'phone'}
           image={portrait ? desktop : mobile}
+          demo={portrait ? undefined : phoneDemos[project.slug]}
           sizes="(orientation: portrait) 100vw, 33vw"
           className="md:sticky md:top-24"
         />

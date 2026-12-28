@@ -56,7 +56,7 @@ export function Contact() {
           <div>
             <dt className="type-data">Based in</dt>
             <dd className="font-semibold">{profile.location}</dd>
-            <dd className="type-data">It’s {time} there now</dd>
+            <dd className="type-data">It’s {time} there now ({profile.timeZone.label})</dd>
           </div>
         </dl>
       </div>

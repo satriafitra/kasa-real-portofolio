@@ -291,3 +291,62 @@ test('the large KASA becomes the logo in the header, and turns back', async ({ p
   await expect(home).toBeVisible()
   await expect(logo).toHaveCSS('opacity', '1')
 })
+
+test('the phone of Kasatune plays songs, and stops when it is put away', async ({ page }) => {
+  await page.goto('/work/kasatune')
+  const phone = page.locator('.device-place[data-kind="phone"]')
+  const rig = phone.locator('.device-rig')
+  await phone.getByRole('button', { name: 'Play UKNO' }).click()
+  await expect(rig).toHaveAttribute('data-awake', 'true')
+  await expect(phone).toContainText('Playing: UKNO')
+  await phone.getByRole('button', { name: 'Next song' }).click()
+  await expect(phone).toContainText('Playing: Akhir Zaman')
+  await phone.getByRole('button', { name: 'Pause' }).click()
+  await expect(phone).toContainText('Paused: Akhir Zaman')
+  await page.keyboard.press('Escape')
+  await expect(rig).toHaveAttribute('data-awake', 'false')
+  await expect(phone).toContainText('Tap a song to play it')
+})
+
+test('the phone of QRSAR opens a map that can be dragged and zoomed', async ({ page }) => {
+  await page.goto('/work/qrsar')
+  const phone = page.locator('.device-place[data-kind="phone"]')
+  await phone.getByRole('button', { name: 'Open the map' }).click()
+  const map = phone.locator('.map-window')
+  await expect(map).toHaveCSS('opacity', '1')
+  const position = () => phone.locator('.map-layer').evaluate((layer) => layer.style.transform)
+
+  const start = await position()
+  await page.waitForTimeout(800) // the phone is still turning
+  const { x, y, width, height } = await map.boundingBox()
+  await page.mouse.move(x + width * 0.6, y + height * 0.75)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.4, y + height * 0.6, { steps: 4 })
+  await page.mouse.up()
+  const dragged = await position()
+  expect(dragged).not.toBe(start)
+  expect(dragged).toContain('scale(1)')
+
+  await phone.getByRole('button', { name: 'Zoom in' }).click()
+  await expect.poll(position).toContain('scale(1.7)')
+  await phone.getByRole('button', { name: 'Show the whole country' }).click()
+  await expect.poll(position).toBe(start)
+})
+
+test('links within the page scroll there instead of jumping', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  const bottom = await page.evaluate(() => scrollY)
+  await page.getByRole('link', { name: 'Back to top' }).click()
+  await expect.poll(() => page.evaluate(() => scrollY), { intervals: [50] }).toBeLessThan(bottom - 50)
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('only the country is shown, on the pages and in their data', async ({ request }) => {
+  for (const address of ['/', '/about']) {
+    const html = await (await request.get(address)).text()
+    expect(html).toContain('Indonesia')
+    expect(html).not.toMatch(/Cianjur|West Java|Jawa Barat/i)
+  }
+})

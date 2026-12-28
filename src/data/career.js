@@ -3,10 +3,10 @@ import { projectPages } from './seo'
 /** The full profile at /about. The home page only shows a short version. */
 export const career = {
   intro:
-    'I’m a frontend developer and UI/UX designer from Cianjur, West Java. I take web and mobile apps from the first screen design to working code. KASA is the name I work under, and Kasatoons is my channel for animations.',
+    'I’m a frontend developer and UI/UX designer from Indonesia. I take web and mobile apps from the first screen design to working code. KASA is the name I work under, and Kasatoons is my channel for animations.',
   facts: [
     { label: 'Also known as', value: 'KASA, Kasatoons' },
-    { label: 'Based in', value: 'Cianjur, West Java, Indonesia' },
+    { label: 'Based in', value: 'Indonesia' },
     { label: 'Languages', value: 'Indonesian, Sundanese, and English' },
   ],
   // TODO(kasa): add the start and end months at Asqi, and what you built there.
@@ -18,7 +18,7 @@ export const career = {
     },
     {
       title: 'Frontend developer (internship), PT Aeratek Global Solution',
-      when: 'June to September 2025, Cianjur',
+      when: 'June to September 2025',
       body: 'I designed and built an online clothing order platform, with payment screens connected to a payment gateway. I also designed the company’s logo.',
     },
   ],
@@ -30,9 +30,9 @@ export const career = {
   ],
   education: [
     {
-      title: 'SMK Negeri 1 Cianjur (SMKN 1 Cianjur)',
+      title: 'Software Engineering, vocational high school (SMK)',
       when: 'Started June 2023', // TODO(kasa): add the year you graduated.
-      body: 'Software Engineering at a vocational high school, with a vocational competency certificate (Ujikom) in the same field.',
+      body: 'With a vocational competency certificate (Ujikom) in the same field.',
     },
   ],
 }
