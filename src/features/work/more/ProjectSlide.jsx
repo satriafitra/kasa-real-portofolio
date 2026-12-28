@@ -41,7 +41,11 @@ export function ProjectSlide({ project }) {
             to={`/work/${slug}`}
             viewTransition
             draggable={false}
-            className="group flex h-12 shrink-0 items-center gap-2 rounded-md bg-text px-3 font-semibold text-bg after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-6 focus-visible:after:outline-focus sm:px-5"
+            className={cn(
+              'group flex h-12 shrink-0 items-center gap-2 rounded-md px-3 font-semibold after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-6 focus-visible:after:outline-focus sm:px-5',
+              // A dark button would disappear in the black below a screenshot.
+              image && tone['data-tone'] === 'light' ? 'bg-bg text-text' : 'bg-text text-bg',
+            )}
           >
             <span className="max-sm:sr-only">
               View details<span className="sr-only"> of {name}</span>

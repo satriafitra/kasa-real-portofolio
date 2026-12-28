@@ -1,4 +1,5 @@
 import { projectImage } from '@/lib/images'
+import { akvascan } from './akvascan'
 import { vinyltab } from './vinyltab'
 
 const DESKTOP = [2560, 1440]
@@ -141,16 +142,7 @@ export const projects = [
  */
 export const moreWork = [
   vinyltab,
-  {
-    id: 'akvascan',
-    name: 'AkvaScan',
-    summary: 'Student attendance, taken by scanning a QR code.',
-    made: 'Mobile and web app in Flutter and Laravel',
-    surface: '#FFCC80',
-    ink: '#212121',
-    tone: 'light',
-    shape: 'A',
-  },
+  akvascan,
   {
     id: 'bjb-iris',
     name: 'BJB IRIS',

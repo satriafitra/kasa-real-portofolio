@@ -1,3 +1,4 @@
+import { akvascan } from './akvascan'
 import { projects } from './projects'
 import { vinyltab } from './vinyltab'
 
@@ -30,7 +31,12 @@ export const projectMeta = {
     description:
       'VinylTab is a cashier app and online shop for music gear stores, made with React and Tailwind CSS. See the shop, the order page, and the cashier screen.',
   },
+  akvascan: {
+    title: 'AkvaScan, QR attendance for schools | Satria Fitra',
+    description:
+      'AkvaScan is a school attendance app: students scan a QR code in an Expo app, and teachers and admins follow along on the web in React. See both apps.',
+  },
 }
 
 /** The projects that have a page of their own, in the order of the sitemap. */
-export const projectPages = [...projects, vinyltab]
+export const projectPages = [...projects, vinyltab, akvascan]
