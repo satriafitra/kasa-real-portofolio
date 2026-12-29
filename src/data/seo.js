@@ -1,5 +1,6 @@
 import { akvascan } from './akvascan'
 import { projects } from './projects'
+import { toonpath } from './toonpath'
 import { vinyltab } from './vinyltab'
 
 /** What search engines show for each page. The build also writes these into its HTML. */
@@ -36,7 +37,12 @@ export const projectMeta = {
     description:
       'AkvaScan is a school attendance app: students scan a QR code in an Expo app, and teachers and admins follow along on the web in React. See both apps.',
   },
+  toonpath: {
+    title: 'Toonpath, a quiz app design | Satria Fitra',
+    description:
+      'Toonpath is a UI/UX design by Satria Fitra for a mobile quiz app, with paths of levels, duels, group games, and an egg that hatches as students learn.',
+  },
 }
 
 /** The projects that have a page of their own, in the order of the sitemap. */
-export const projectPages = [...projects, vinyltab, akvascan]
+export const projectPages = [...projects, vinyltab, akvascan, toonpath]

@@ -1,5 +1,6 @@
 import { projectImage } from '@/lib/images'
 import { akvascan } from './akvascan'
+import { toonpath } from './toonpath'
 import { vinyltab } from './vinyltab'
 
 const DESKTOP = [2560, 1440]
@@ -143,6 +144,7 @@ export const projects = [
 export const moreWork = [
   vinyltab,
   akvascan,
+  toonpath,
   {
     id: 'bjb-iris',
     name: 'BJB IRIS',
@@ -152,16 +154,6 @@ export const moreWork = [
     ink: '#FFF4EA',
     tone: 'dark',
     shape: 'S',
-  },
-  {
-    id: 'toonpath',
-    name: 'Toonpath',
-    summary: 'A learning app that turns general knowledge into a game.',
-    made: 'UI/UX design for mobile',
-    surface: '#FF9800',
-    ink: '#212121',
-    tone: 'light',
-    shape: 'A',
   },
   {
     id: 'logos',

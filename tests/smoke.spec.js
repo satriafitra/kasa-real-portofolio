@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { projects } from './projects.js'
 
-const pages = ['/', '/about', ...projects.map((slug) => `/work/${slug}`), '/work/vinyltab', '/work/akvascan', '/no-such-page']
+const pages = ['/', '/about', ...projects.map((slug) => `/work/${slug}`), '/work/vinyltab', '/work/akvascan', '/work/toonpath', '/no-such-page']
 
 /** Scrolls like a visitor would, so everything that reacts to scrolling gets to run. */
 async function scrollThrough(page) {
