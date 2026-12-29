@@ -350,3 +350,12 @@ test('only the country is shown, on the pages and in their data', async ({ reque
     expect(html).not.toMatch(/Cianjur|West Java|Jawa Barat/i)
   }
 })
+
+test('the icon comes in formats that Google Search reads', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+  for (const file of ['/favicon.ico', '/favicon-192.png']) {
+    expect(html).toContain(`href="${file}"`)
+    const response = await request.get(file)
+    expect(response.headers()['content-type']).toMatch(/^image\/(x-icon|vnd.microsoft.icon|png)/)
+  }
+})
