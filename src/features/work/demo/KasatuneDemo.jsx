@@ -31,7 +31,7 @@ function Deck({ image, song, playing }) {
   return (
     <>
       <img src={song.screen} alt="" className="absolute inset-0 size-full" />
-      <span className="absolute overflow-hidden" style={box(platter)}>
+      <span className="absolute overflow-hidden" style={box(song.platter)}>
         <img src={song.record} alt="" className="deck-record absolute max-w-none rounded-full" data-playing={playing} style={box(record)} />
         <Arm color={color} ink={ink} />
       </span>

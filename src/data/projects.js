@@ -32,28 +32,28 @@ export const projects = [
     shape: 'K',
     images: {
       desktop: projectImage('kasatune/desktop.png', {
-        alt: 'The Kasatune home page: a turntable with a record in a blue panel, beside the number one song in Indonesia',
+        alt: 'The Kasatune home page: a turntable playing Dracula by Tame Impala in a pale blue panel, beside the number one song in Indonesia',
         size: DESKTOP,
       }),
       mobile: projectImage('kasatune/mobile.png', {
-        alt: 'The Kasatune player on a phone: a record on a turntable, the song Neon Hearts, and the next six songs',
+        alt: 'The Kasatune player on a phone: a record on a turntable, the song Teh Hijau by Tulus, and the covers of the next six songs',
         caption: 'Pick a cover, and the whole phone changes color',
         size: MOBILE,
       }),
       details: [
-        projectImage('kasatune/detail-recap.png', {
-          alt: 'The recap in Kasatune: 48 hours and 23 minutes of listening, and the top artists in large type',
-          caption: 'Hours of listening, added up',
+        projectImage('kasatune/detail-album.png', {
+          alt: 'The album In Rainbows by Radiohead in Kasatune, shown as a record coming out of its sleeve, above its songs',
+          caption: 'An album comes out of its sleeve like a record',
           size: DESKTOP,
         }),
         projectImage('kasatune/detail-artist.png', {
-          alt: 'The page of an artist in Kasatune, with the most played songs and a pink player',
-          caption: 'A pink cover makes a pink player',
+          alt: 'The page of Tame Impala in Kasatune, with the most played songs and a red player',
+          caption: 'A red cover makes a red player',
           size: DESKTOP,
         }),
-        projectImage('kasatune/detail-playlist.png', {
-          alt: 'A playlist in Kasatune, shown as a record coming out of its sleeve, beside an orange player',
-          caption: 'A playlist comes out of its sleeve like a record',
+        projectImage('kasatune/detail-genres.png', {
+          alt: 'The search page of Kasatune: a large search line, and a list of genres from pop to metal',
+          caption: 'For when no song comes to mind',
           size: DESKTOP,
         }),
       ],
@@ -73,7 +73,7 @@ export const projects = [
         title: 'Music that keeps going',
         body: 'When the queue runs out, similar songs follow by themselves.',
       },
-      { title: 'Charts at home and abroad', body: 'One chart for Indonesia, one for the world, and more by genre.' },
+      { title: 'Listening along with a friend', body: 'Live Sync follows what a friend plays on Spotify, and plays it along with them.' },
     ],
     chapters: [
       {
@@ -83,20 +83,20 @@ export const projects = [
           { title: 'Every line is a button', body: 'Click a line, and the song continues from there.' },
         ],
         image: projectImage('kasatune/detail-lyrics.png', {
-          alt: 'Full-screen lyrics in Kasatune: one line in black, the lines around it faded, on the blue of the cover',
+          alt: 'Full-screen lyrics of Amazing Grace in Kasatune: one line in white, the lines around it faded, on the brown of the cover',
           caption: 'The line being sung is the one in focus',
           size: DESKTOP,
         }),
       },
       {
-        title: 'Listening along with a friend',
+        title: 'Charts at home and abroad',
         points: [
-          { title: 'The same song, the same moment', body: 'Live Sync follows what a friend plays on Spotify, and plays it along with them.' },
-          { title: 'Easy to leave', body: 'Turn it off, or simply play something else.' },
+          { title: 'Indonesia first', body: 'The chart opens with the most played songs in Indonesia, and number one also greets you on the home page.' },
+          { title: 'Then everywhere else', body: 'One tab over is the global chart. After that come pop, rock, R&B, and the other genres.' },
         ],
-        image: projectImage('kasatune/detail-live.png', {
-          alt: 'Live Sync in Kasatune: three friends on records, one of them listening to Velvet Moon',
-          caption: 'One friend is on, and the record follows',
+        image: projectImage('kasatune/detail-charts.png', {
+          alt: 'The Indonesian chart in Kasatune, with Teh Hijau by Tulus at number five, beside a green player with the same song',
+          caption: 'Number five on the chart, number one on the turntable',
           size: DESKTOP,
         }),
       },
@@ -104,7 +104,7 @@ export const projects = [
     features: ['Synced lyrics', 'Queue', 'Liked songs', 'Playlists', 'Artists', 'Listening stats', 'Charts', 'Live Sync', 'Search'],
     problem: null, // TODO(kasa): what problem does Kasatune solve?
     decisions: [], // TODO(kasa): [{ title, body }], including the hardest part you built
-    note: 'The screenshots come from the demo mode of Kasatune, with made-up songs and people.',
+    note: 'The album covers and the photos of artists in the screenshots belong to their owners.',
   },
   {
     slug: 'qrsar',

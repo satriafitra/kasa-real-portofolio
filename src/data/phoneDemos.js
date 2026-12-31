@@ -6,11 +6,15 @@ import { projectImage } from '@/lib/images'
  * screenshot means measuring them again.
  */
 
-/** A song of Kasatune's demo mode: its player without the parts that move, and its record. */
-const song = (index, title, color, ink, tempo, beat) => ({
+/**
+ * A song in Kasatune: its player without the parts that move, and its record. A title of
+ * two lines leaves less height for the record.
+ */
+const song = (index, title, color, ink, height, tempo, beat) => ({
   title,
   color,
   ink,
+  platter: [0, 180, 1170, height],
   tempo,
   beat,
   screen: projectImage(`kasatune/deck/screen-${index}.png`, { alt: '', size: [1170, 2532] }).src,
@@ -29,13 +33,13 @@ export const kasatuneDemo = {
   buttons: { previous: [262, 1971, 144, 144], play: [495, 1953, 180, 180], next: [763, 1971, 144, 144] },
   // The beats are for the sequencer: kick, melody, snare, hi-hat.
   songs: [
-    song(0, 'Neon Hearts', '#09b9dc', '#000', 104, ['x---x---', 'x-xx-x-x', '--x---x-', 'xxxxxxxx']),
-    song(1, 'Ocean in a Jar', '#65c5ed', '#000', 88, ['x-----x-', 'xx--x-x-', '--x---x-', 'x-x-x-x-']),
-    song(2, 'Sunday Drive', '#f3770a', '#000', 98, ['x--xx---', '--xx--xx', '--x---x-', 'x-xxx-xx']),
-    song(3, 'Quiet Streets', '#1a3d61', '#fff', 82, ['x---x---', 'x-x-x--x', '--x---x-', 'x---x---']),
-    song(4, 'Static Love', '#f7648f', '#000', 110, ['xx--x---', 'x---xxx-', '--x--xx-', 'x-x-x-xx']),
-    song(5, 'Fuzz Machine', '#58a7f8', '#000', 126, ['x-x-x-x-', 'x-x-xx-x', '--x---x-', 'xx-xxx-x']),
-    song(6, 'Highway 88', '#9e072a', '#fff', 118, ['x---x-x-', 'x--x--x-', '--x---x-', '-x-x-x-x']),
+    song(0, 'Teh Hijau', '#a9a538', '#000', 1311, 104, ['x---x---', 'x-xx-x-x', '--x---x-', 'xxxxxxxx']),
+    song(1, 'Mata Ke Hati', '#245792', '#fff', 1285, 88, ['x-----x-', 'xx--x-x-', '--x---x-', 'x-x-x-x-']),
+    song(2, 'Foto kita blur', '#c7885c', '#000', 1344, 98, ['x--xx---', '--xx--xx', '--x---x-', 'x-xxx-xx']),
+    song(3, 'Hingga Ujung Waktu', '#85433b', '#fff', 1246, 82, ['x---x---', 'x-x-x--x', '--x---x-', 'x---x---']),
+    song(4, 'Satu-Satunya', '#c38b79', '#000', 1344, 110, ['xx--x---', 'x---xxx-', '--x--xx-', 'x-x-x-xx']),
+    song(5, 'Anganku Anganmu', '#292929', '#fff', 1246, 126, ['x-x-x-x-', 'x-x-xx-x', '--x---x-', 'xx-xxx-x']),
+    song(6, 'Kita', '#705332', '#fff', 1311, 118, ['x---x-x-', 'x--x--x-', '--x---x-', '-x-x-x-x']),
   ],
 }
 
