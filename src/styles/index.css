@@ -130,6 +130,16 @@
   text-wrap: pretty;
 }
 
+/* What stands under a picture: said in passing, so in Satria's voice. */
+@utility type-caption {
+  font-family: 'Playfair Display Italic', Georgia, serif;
+  font-stretch: normal;
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 @utility type-data {
   font-stretch: 88%;
   font-weight: 500;

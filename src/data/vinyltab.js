@@ -28,28 +28,28 @@ export const vinyltab = {
     }),
     mobile: projectImage('vinyltab/mobile.png', {
       alt: 'The shop on a phone: filters above two guitars with their discount, price, and rating',
-      caption: 'The shop on a phone, with the menu within reach of a thumb',
+      caption: 'The whole shop, within reach of a thumb',
       size: [1170, 2532],
     }),
     details: [
       projectImage('vinyltab/detail-shop.png', {
         alt: 'The first page a buyer sees: a greeting, two shortcuts to guitars, and four vouchers',
-        caption: 'The buyer’s first page, with vouchers ready to copy',
+        caption: 'A warm welcome, with vouchers ready to copy',
         size: DESKTOP,
       }),
       projectImage('vinyltab/detail-catalog.png', {
         alt: 'The catalog: guitars in a grid with discount stickers, prices, ratings, and color choices',
-        caption: 'The catalog, filtered by category, brand, price, and stock',
+        caption: 'Every guitar in one place, until the filters find the one',
         size: DESKTOP,
       }),
       projectImage('vinyltab/detail-product.png', {
         alt: 'A Stratocaster with its price, three colors, two fretboards, and buttons to buy it or add it to the cart',
-        caption: 'One guitar, with the colors and versions in stock',
+        caption: 'Pick a color, then a fretboard',
         size: DESKTOP,
       }),
       projectImage('vinyltab/detail-order.png', {
         alt: 'An order on its way: its progress runs along a guitar neck from packed to shipped to arrived',
-        caption: 'Tracking an order along the neck of a guitar',
+        caption: 'An order slides along a guitar neck until it arrives',
         size: DESKTOP,
       }),
     ],
@@ -95,7 +95,7 @@ export const vinyltab = {
       ],
       image: projectImage('vinyltab/detail-cashier.png', {
         alt: 'The cashier screen: categories and guitars on the left, a receipt with three items and the total on the right',
-        caption: 'The cashier, with three items on the receipt',
+        caption: 'Three items on the receipt, one button to pay',
         size: DESKTOP,
       }),
     },

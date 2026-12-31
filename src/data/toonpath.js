@@ -28,18 +28,18 @@ export const toonpath = {
     }),
     mobile: projectImage('toonpath/mobile.png', {
       alt: 'The Toonpath home screen: level 3 of the science quiz, a streak of eight days, three ways to play, and the subjects',
-      caption: 'The home screen, with the next level at the top',
+      caption: 'The next level is always at the top',
       size: [1170, 2532],
     }),
     details: [
       projectImage('toonpath/detail-level.png', {
         alt: 'A path of levels with stars, a question with a wrong answer and its explanation, and the review of a whole quiz',
-        caption: 'From the path to a question, and back over the answers',
+        caption: 'Play a level, miss one, find out why',
         size: DESKTOP,
       }),
       projectImage('toonpath/detail-modes.png', {
         alt: 'A waiting room with five players and a group code, the result of a duel, and the weekly ranking',
-        caption: 'A group room, a duel, and the weekly ranking',
+        caption: 'Gather in a room, win a duel, climb the ranking',
         size: DESKTOP,
       }),
     ],
@@ -96,7 +96,7 @@ export const toonpath = {
       ],
       image: projectImage('toonpath/detail-nest.png', {
         alt: 'StoryNest: an egg with daily rewards, a list of daily quests, and a collection with four birds and two locked eggs',
-        caption: 'The egg, the quests that help it hatch, and the birds so far',
+        caption: 'Do the quests, hatch the egg, collect the bird',
         size: DESKTOP,
       }),
     },
@@ -107,10 +107,14 @@ export const toonpath = {
           title: 'Its own dark colors',
           body: 'Cards stay lighter than the background, and the main button turns from dark green to mint, so it still stands out.',
         },
+        {
+          title: 'One switch away',
+          body: 'Dark mode is the first switch in the settings.',
+        },
       ],
       image: projectImage('toonpath/detail-dark.png', {
         alt: 'Three screens in dark mode: the home screen, StoryNest, and a chat with the assistant about how heat moves',
-        caption: 'Home, StoryNest, and the assistant in dark mode',
+        caption: 'Home, StoryNest, and the assistant after dark',
         size: DESKTOP,
       }),
     },

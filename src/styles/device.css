@@ -194,7 +194,7 @@
 }
 
 .device-place[data-kind='phone'] {
-  max-width: 19rem;
+  max-width: var(--phone-width, 19rem);
   margin-inline: auto;
   padding-inline: 5%;
 }

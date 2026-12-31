@@ -5,35 +5,37 @@ import { projectImage } from '@/lib/images'
  * [left, top, width, height] in pixels of the screenshot, mobile.png; replacing the
  * screenshot means measuring them again.
  */
-const tile = (left, top) => ({
-  tile: [left, top, 191, 54],
-  cover: [left, top, 54, 54],
-  name: [left + 62, top + 11, 128, 17],
-  text: [left + 62, top + 10, 128, 36],
+
+/** A song of Kasatune's demo mode: its player without the parts that move, and its record. */
+const song = (index, title, color, ink, tempo, beat) => ({
+  title,
+  color,
+  ink,
+  tempo,
+  beat,
+  screen: projectImage(`kasatune/deck/screen-${index}.png`, { alt: '', size: [1170, 2532] }).src,
+  record: projectImage(`kasatune/deck/record-${index}.jpg`, { alt: '', size: [800, 800] }).src,
+  // The covers of the next songs, as they are in the screenshot. The first song has none.
+  cover: index ? [72 + (index - 1) * 174, 2193, 156, 156] : null,
 })
 
 export const kasatuneDemo = {
-  hint: 'Tap a song to play it',
-  // `color` fills the player bar. The beats are for the sequencer: kick, melody, snare, hi-hat.
+  hint: 'Press play, or pick a cover',
+  platter: [0, 180, 1170, 1311],
+  // Inside the platter.
+  record: [-192, 80, 1280, 1280],
+  arm: [0, 16, 1170, 1280],
+  progress: [72, 1857, 1026],
+  buttons: { previous: [262, 1971, 144, 144], play: [495, 1953, 180, 180], next: [763, 1971, 144, 144] },
+  // The beats are for the sequencer: kick, melody, snare, hi-hat.
   songs: [
-    { title: 'LaguGua', ...tile(10, 134), name: [72, 152, 128, 19], color: '#32364c', tempo: 104, beat: ['x---x---', 'x-xx-x-x', '--x---x-', 'xxxxxxxx'] },
-    // The song that is on in the screenshot: its name is orange there, and its clean cover is in the bar.
-    {
-      title: 'Pulk / Pull Revolving Doors',
-      ...tile(209, 134),
-      cover: [14, 806, 36, 36],
-      text: [64, 808, 180, 36],
-      current: true,
-      color: '#661d1a',
-      tempo: 92,
-      beat: ['x--x--x-', '-x--x--x', '--x---xx', 'x-x-xxx-'],
-    },
-    { title: 'UKNO', ...tile(10, 195), color: '#223e46', tempo: 118, beat: ['x---x-x-', 'x--x--x-', '--x---x-', '-x-x-x-x'] },
-    { title: 'Akhir Zaman', ...tile(209, 195), color: '#423422', tempo: 88, beat: ['x-----x-', 'xx--x-x-', '--x---x-', 'x-x-x-x-'] },
-    { title: 'Akuma no Ko', ...tile(10, 257), color: '#2e322a', tempo: 126, beat: ['x-x-x-x-', 'x-x-xx-x', '--x---x-', 'xx-xxx-x'] },
-    { title: 'KING MOKONDO', ...tile(209, 257), color: '#483c2a', tempo: 98, beat: ['x--xx---', '--xx--xx', '--x---x-', 'x-xxx-xx'] },
-    { title: 'Agak Laen', ...tile(10, 318), color: '#143e5c', tempo: 110, beat: ['xx--x---', 'x---xxx-', '--x--xx-', 'x-x-x-xx'] },
-    { title: 'Stuck', button: [29, 528, 84, 42], cover: [45, 735, 42, 42], text: [98, 737, 128, 36], color: '#363038', tempo: 82, beat: ['x---x---', 'x-x-x--x', '--x---x-', 'x---x---'] },
+    song(0, 'Neon Hearts', '#09b9dc', '#000', 104, ['x---x---', 'x-xx-x-x', '--x---x-', 'xxxxxxxx']),
+    song(1, 'Ocean in a Jar', '#65c5ed', '#000', 88, ['x-----x-', 'xx--x-x-', '--x---x-', 'x-x-x-x-']),
+    song(2, 'Sunday Drive', '#f3770a', '#000', 98, ['x--xx---', '--xx--xx', '--x---x-', 'x-xxx-xx']),
+    song(3, 'Quiet Streets', '#1a3d61', '#fff', 82, ['x---x---', 'x-x-x--x', '--x---x-', 'x---x---']),
+    song(4, 'Static Love', '#f7648f', '#000', 110, ['xx--x---', 'x---xxx-', '--x--xx-', 'x-x-x-xx']),
+    song(5, 'Fuzz Machine', '#58a7f8', '#000', 126, ['x-x-x-x-', 'x-x-xx-x', '--x---x-', 'xx-xxx-x']),
+    song(6, 'Highway 88', '#9e072a', '#fff', 118, ['x---x-x-', 'x--x--x-', '--x---x-', '-x-x-x-x']),
   ],
 }
 

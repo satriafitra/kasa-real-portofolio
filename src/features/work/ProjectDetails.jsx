@@ -3,6 +3,7 @@ import { RevealImage } from '@/components/motion/RevealImage'
 import { Picture } from '@/components/ui/Picture'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { phoneDemos } from './demo'
+import { Points } from './Points'
 import { ProjectLinks } from './ProjectLinks'
 
 /** The phone stands beside a tall list. */
@@ -11,27 +12,20 @@ function PortraitDetails({ project }) {
   // Portrait screens already showed the phone in the zoom, so they get the monitor here.
   const portrait = useMediaQuery('(orientation: portrait)')
   return (
-    <div className="grid-12 gap-y-16">
-      <div className="col-span-12 md:col-span-7">
-        <ul className="space-y-10 lg:space-y-12">
-          {project.highlights.map(({ title, body }) => (
-            <li key={title}>
-              <h3 className="text-[clamp(1.375rem,2.3vw,2.125rem)] leading-[1.15] font-semibold tracking-[-0.01em] [font-stretch:108%]">
-                {title}
-              </h3>
-              <p className="type-body mt-3 max-w-[48ch] text-muted">{body}</p>
-            </li>
-          ))}
-        </ul>
-        <ProjectLinks project={project} className="mt-16" />
+    <div className="grid gap-x-12 gap-y-16 md:grid-cols-[2fr_1fr]">
+      <div className="flex flex-col">
+        <Points items={project.highlights} layout="wide" />
+        <div className="border-t border-line pt-10">
+          <ProjectLinks project={project} />
+        </div>
       </div>
-      <div className="order-first col-span-12 md:order-none md:col-span-4 md:col-start-9">
+      <div className="order-first self-center md:order-none">
         <TurningDevice
           kind={portrait ? 'monitor' : 'phone'}
           image={portrait ? desktop : mobile}
           demo={portrait ? undefined : phoneDemos[project.slug]}
           sizes="(orientation: portrait) 100vw, 33vw"
-          className="md:sticky md:top-24"
+          className="[--phone-width:23rem]"
         />
       </div>
     </div>

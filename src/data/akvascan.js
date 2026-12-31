@@ -29,23 +29,23 @@ export const akvascan = {
     }),
     mobile: projectImage('akvascan/mobile.png', {
       alt: 'The student app: a greeting over the classroom, today’s check-in at 06.40, and the student card with 121 points',
-      caption: 'The student app, right after checking in',
+      caption: 'Right on time, at 06.40',
       size: [1170, 2532],
     }),
     details: [
       projectImage('akvascan/detail-dashboard.png', {
         alt: 'The admin dashboard: 69% of students present, the sun on its way along the school day, and attendance per major',
-        caption: 'The dashboard, where the sun follows the school day',
+        caption: 'The sun crosses the dashboard as the school day goes by',
         size: DESKTOP,
       }),
       projectImage('akvascan/detail-phones.png', {
         alt: 'Four screens of the student app: a check-in on time, the ranking, badges with a streak of 21 days, and a calendar of attendance',
-        caption: 'Check-in, ranking, badges, and history on a phone',
+        caption: 'Check in, climb the ranking, collect a badge',
         size: DESKTOP,
       }),
       projectImage('akvascan/detail-qr.png', {
         alt: 'The teacher’s QR page: a large code for class XI RPL 1 with a countdown and a backup code',
-        caption: 'The code on the teacher’s screen, good for ten minutes',
+        caption: 'Ten minutes on the clock, then the code is gone',
         size: DESKTOP,
       }),
     ],
@@ -94,7 +94,7 @@ export const akvascan = {
       ],
       image: projectImage('akvascan/detail-approval.png', {
         alt: 'The approval page: a request from a teacher for class XI RPL 1, with buttons to decline or approve it',
-        caption: 'A teacher’s request, waiting for the admin',
+        caption: 'One tap from the admin, and the class can start scanning',
         size: DESKTOP,
       }),
     },
@@ -112,7 +112,7 @@ export const akvascan = {
       ],
       image: projectImage('akvascan/detail-log.png', {
         alt: 'The attendance log: students with their arrival times, minutes late, and status, below a character holding a calendar',
-        caption: 'The same characters stand at the top of each page, such as the log',
+        caption: 'The attendance log, with some company at the top',
         size: DESKTOP,
       }),
     },

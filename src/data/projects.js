@@ -32,44 +32,79 @@ export const projects = [
     shape: 'K',
     images: {
       desktop: projectImage('kasatune/desktop.png', {
-        alt: 'The Kasatune start page: a row of album covers beside the form to log in',
+        alt: 'The Kasatune home page: a turntable with a record in a blue panel, beside the number one song in Indonesia',
         size: DESKTOP,
       }),
       mobile: projectImage('kasatune/mobile.png', {
-        alt: 'Kasatune on a phone: recent songs, the number one in Indonesia, charts, and the player bar',
-        caption: 'Home on a phone, with the player bar above the menu',
+        alt: 'The Kasatune player on a phone: a record on a turntable, the song Neon Hearts, and the next six songs',
+        caption: 'Pick a cover, and the whole phone changes color',
         size: MOBILE,
       }),
-      // TODO(kasa): add detail-lyrics.png and detail-charts.png. They stay hidden until then.
       details: [
-        projectImage('kasatune/detail-lyrics.png', {
-          alt: 'Synced lyrics in Kasatune',
-          caption: 'Synced lyrics',
+        projectImage('kasatune/detail-recap.png', {
+          alt: 'The recap in Kasatune: 48 hours and 23 minutes of listening, and the top artists in large type',
+          caption: 'Hours of listening, added up',
           size: DESKTOP,
         }),
-        projectImage('kasatune/detail-charts.png', {
-          alt: 'Charts in Kasatune',
-          caption: 'Charts for Indonesia and the world',
+        projectImage('kasatune/detail-artist.png', {
+          alt: 'The page of an artist in Kasatune, with the most played songs and a pink player',
+          caption: 'A pink cover makes a pink player',
+          size: DESKTOP,
+        }),
+        projectImage('kasatune/detail-playlist.png', {
+          alt: 'A playlist in Kasatune, shown as a record coming out of its sleeve, beside an orange player',
+          caption: 'A playlist comes out of its sleeve like a record',
           size: DESKTOP,
         }),
       ],
     },
+    overview:
+      'Kasatune is a music player for the browser, built around a turntable. The cover becomes the record, the arm follows the song, and the player takes its color from the artwork.',
     highlights: [
-      { title: 'Lyrics in time with the song', body: 'Synced lyrics move along with whatever is playing.' },
       {
-        title: 'A player that stays put',
-        body: 'The player bar floats above the page, so the current song is within reach while you browse.',
+        title: 'A turntable that works',
+        body: 'The record turns while the song plays. Drag the arm to move through it.',
       },
       {
-        title: 'A library of your own',
-        body: 'Liked songs, playlists, artists, and a queue, plus stats on how much you listen.',
+        title: 'A color for every song',
+        body: 'The player picks its color from the cover, and keeps the text easy to read on it.',
       },
-      { title: 'Charts at home and abroad', body: 'One chart for Indonesia, one for the world.' },
+      {
+        title: 'Music that keeps going',
+        body: 'When the queue runs out, similar songs follow by themselves.',
+      },
+      { title: 'Charts at home and abroad', body: 'One chart for Indonesia, one for the world, and more by genre.' },
+    ],
+    chapters: [
+      {
+        title: 'Lyrics in time with the song',
+        points: [
+          { title: 'Room to sing along', body: 'The lyrics can fill the page. The line being sung stands out, and the others step back.' },
+          { title: 'Every line is a button', body: 'Click a line, and the song continues from there.' },
+        ],
+        image: projectImage('kasatune/detail-lyrics.png', {
+          alt: 'Full-screen lyrics in Kasatune: one line in black, the lines around it faded, on the blue of the cover',
+          caption: 'The line being sung is the one in focus',
+          size: DESKTOP,
+        }),
+      },
+      {
+        title: 'Listening along with a friend',
+        points: [
+          { title: 'The same song, the same moment', body: 'Live Sync follows what a friend plays on Spotify, and plays it along with them.' },
+          { title: 'Easy to leave', body: 'Turn it off, or simply play something else.' },
+        ],
+        image: projectImage('kasatune/detail-live.png', {
+          alt: 'Live Sync in Kasatune: three friends on records, one of them listening to Velvet Moon',
+          caption: 'One friend is on, and the record follows',
+          size: DESKTOP,
+        }),
+      },
     ],
     features: ['Synced lyrics', 'Queue', 'Liked songs', 'Playlists', 'Artists', 'Listening stats', 'Charts', 'Live Sync', 'Search'],
     problem: null, // TODO(kasa): what problem does Kasatune solve?
     decisions: [], // TODO(kasa): [{ title, body }], including the hardest part you built
-    note: null,
+    note: 'The screenshots come from the demo mode of Kasatune, with made-up songs and people.',
   },
   {
     slug: 'qrsar',
@@ -93,11 +128,11 @@ export const projects = [
         size: DESKTOP,
       }),
       // TODO(kasa): add detail-layers.png. It stays hidden until then.
-      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone: the operations map, with an introduction to the service below it', caption: 'On a phone', size: MOBILE }),
+      mobile: projectImage('qrsar/mobile.png', { alt: 'QRSAR on a phone: the operations map, with an introduction to the service below it', caption: 'The same map, in a pocket', size: MOBILE }),
       details: [
         projectImage('qrsar/detail-home.png', {
           alt: 'The public home page of QRSAR, with a photo of a rescue team on a boat and an introduction to the service',
-          caption: 'The public home page',
+          caption: 'The public side of QRSAR, with the crews up front',
           size: DESKTOP,
         }),
         projectImage('qrsar/detail-layers.png', {

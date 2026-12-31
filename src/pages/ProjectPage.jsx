@@ -1,5 +1,4 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
-import { Fragment } from 'react'
 import { Link, useParams } from 'react-router'
 import { Letter } from '@/components/brand/Letter'
 import { RevealHeading } from '@/components/motion/RevealHeading'
@@ -7,7 +6,7 @@ import { Picture } from '@/components/ui/Picture'
 import { TextLink } from '@/components/ui/TextLink'
 import { findProject, nextProject } from '@/data/projects'
 import { projectMeta } from '@/data/seo'
-import { Chapter, Facts, Gallery, Points, Screenshot } from '@/features/work/CaseStudy'
+import { Chapter, Facts, Gallery, Highlights, Intro } from '@/features/work/CaseStudy'
 import { LiveLink } from '@/features/work/ProjectLinks'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { sceneProps } from '@/lib/scene'
@@ -21,6 +20,13 @@ export function ProjectPage() {
 function Project({ project }) {
   const next = nextProject(project.slug)
   usePageMeta(projectMeta[project.slug])
+
+  // The design decisions stand beside the first screenshot; without them it stays in the gallery.
+  const details = project.images.details.filter((image) => image.src)
+  const { decisions, chapters: more = [] } = project
+  const [lead, ...others] = details
+  const chapters = decisions.length ? [{ title: 'Design decisions', points: decisions, image: lead }, ...more] : more
+  const rest = decisions.length ? others : details
 
   return (
     <>
@@ -46,41 +52,25 @@ function Project({ project }) {
 
         <Picture image={project.images.desktop} priority />
 
-        {project.overview && (
-          <Chapter title="About the app">
-            <p className="type-body">{project.overview}</p>
-          </Chapter>
-        )}
-        {project.problem && (
-          <Chapter title="The problem">
-            <p className="type-body">{project.problem}</p>
-          </Chapter>
-        )}
-        <Chapter title={project.highlightsTitle ?? 'What it does'}>
-          <Points items={project.highlights} />
-        </Chapter>
-        {project.decisions.length > 0 && (
-          <Chapter title="Design decisions">
-            <Points items={project.decisions} />
-          </Chapter>
-        )}
-        <Gallery project={project} />
-        {project.chapters?.map(({ title, points, image }) => (
-          <Fragment key={title}>
-            <Chapter title={title}>
-              <Points items={points} />
-            </Chapter>
-            {image?.src && <Screenshot image={image} className="wrap pb-12 lg:pb-20" />}
-          </Fragment>
+        <Intro project={project} />
+        <Highlights project={project} />
+        {chapters.map((chapter, index) => (
+          <Chapter key={chapter.title} {...chapter} flip={index % 2 === 1} />
         ))}
+        <Gallery images={rest} />
         {project.note && (
-          <div className="wrap">
-            <p className="type-data max-w-[70ch] text-muted">{project.note}</p>
-            {project.credit && (
-              <TextLink href={project.credit.url} className="type-data mt-2">
-                {project.credit.label}
-              </TextLink>
-            )}
+          <div className="wrap pt-6">
+            <div className="grid gap-x-16 gap-y-3 border-t border-line pt-6 lg:grid-cols-[1fr_2fr]">
+              <h2 className="type-heading">Good to know</h2>
+              <div>
+                <p className="type-body max-w-none text-muted">{project.note}</p>
+                {project.credit && (
+                  <TextLink href={project.credit.url} className="mt-3 font-semibold">
+                    {project.credit.label}
+                  </TextLink>
+                )}
+              </div>
+            </div>
           </div>
         )}
       </article>

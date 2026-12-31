@@ -5,7 +5,7 @@ import { TextLink } from '@/components/ui/TextLink'
 import { career } from '@/data/career'
 import { profile } from '@/data/profile'
 import { aboutMeta } from '@/data/seo'
-import { Chapter, Points } from '@/features/work/CaseStudy'
+import { Chapter, Points } from '@/features/about/Chapter'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 function Timeline({ items }) {

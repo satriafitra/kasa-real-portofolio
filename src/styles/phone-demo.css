@@ -21,8 +21,8 @@
   align-items: flex-start;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 4.5em;
-  padding-top: 2.25rem;
+  min-height: calc(3rem + 3em);
+  padding-top: 3rem;
 }
 
 .hotspot {
@@ -47,32 +47,34 @@
   box-shadow: 0 0 0 5px #212121;
 }
 
-.equalizer {
-  display: flex;
-  align-items: flex-end;
-  gap: calc(2.5 * var(--px));
-  height: calc(18 * var(--px));
+/* The turntable of Kasatune. --played goes from 0 to 1 and moves once per beat. */
+.deck-arm {
+  transform: rotate(calc(var(--played) * 33deg));
+  transform-origin: 342px 52px;
 }
 
-.equalizer > span {
-  width: calc(4 * var(--px));
-  height: 100%;
-  background: currentColor;
-  transform: scaleY(0.25);
-  transform-origin: 50% 100%;
+.deck-progress {
+  transform: scaleX(var(--played));
+  transform-origin: 0 50%;
+}
+
+.deck-knob {
+  transform: translateX(calc(var(--played) * 100%));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .equalizer[data-playing='true'] > span {
-    animation: equalizer 460ms ease-in-out infinite alternate;
+  .deck-arm,
+  .deck-progress,
+  .deck-knob {
+    transition: transform 300ms linear;
   }
 
-  .equalizer[data-playing='true'] > :nth-child(2) {
-    animation-duration: 330ms;
+  .deck-record {
+    animation: deck-turn 8s linear infinite;
   }
 
-  .equalizer[data-playing='true'] > :nth-child(3) {
-    animation-duration: 590ms;
+  .deck-record[data-playing='false'] {
+    animation-play-state: paused;
   }
 
   .call-rings {
@@ -80,9 +82,9 @@
   }
 }
 
-@keyframes equalizer {
+@keyframes deck-turn {
   to {
-    transform: scaleY(1);
+    transform: rotate(1turn);
   }
 }
 
